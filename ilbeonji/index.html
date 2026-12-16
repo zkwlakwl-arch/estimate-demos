@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>일번지홈케어 견적 계산기 · 대구 에어컨·세탁기 분해청소</title>
+<meta name="description" content="대구 전역 에어컨·세탁기 분해청소 일번지홈케어. 기종과 대수만 고르시면 겨울 특가 예상 금액을 바로 확인할 수 있습니다.">
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --surface:#FFFFFF;
+    --ink:#1D1D1F;
+    --muted:#6E6E73;
+    --subtle:#86868B;
+    --line:#E5E5EA;
+    --divider:#F0F0F2;
+    --accent:#0071E3;
+    --accent-dark:#0062C4;
+    --fill:#F5F5F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR","Liberation Sans",Arial,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit; color:inherit; letter-spacing:inherit;}
+  .page{min-height:100vh; display:flex; justify-content:center; padding:0;}
+  .app{
+    width:100%;
+    max-width:430px;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  @media (min-width:560px){
+    .page{padding:32px 16px 0;}
+    .app{
+      min-height:calc(100vh - 32px);
+      border:1px solid var(--line);
+      border-bottom:none;
+      border-radius:32px 32px 0 0;
+      overflow:clip;
+      box-shadow:0 24px 60px rgba(0,0,0,.06);
+    }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:24px 24px 0;
+  }
+  .brand-name{font-size:17px; font-weight:600; letter-spacing:-.02em; color:var(--ink);}
+  .topbar-tag{font-size:12px; font-weight:400; color:var(--subtle);}
+
+  main{padding:0 16px 24px; flex:1;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:32px 8px 28px;}
+  .hero h1{
+    margin:0; font-size:30px; line-height:1.24; font-weight:700;
+    letter-spacing:-.045em; word-break:keep-all; color:var(--ink);
+  }
+  .hero-sub{
+    margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.55;
+    word-break:keep-all; letter-spacing:-.01em;
+  }
+  .hero-meta{
+    margin:14px 0 0; font-size:13px; color:var(--subtle); line-height:1.5;
+    word-break:keep-all;
+  }
+  .hero-meta.accent{color:var(--accent);}
+
+  /* ---------- cards / steps ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .step-head{display:flex; align-items:baseline; gap:8px; margin-bottom:16px;}
+  .step-no{
+    font-size:13px; font-weight:600; color:var(--subtle);
+    font-variant-numeric:tabular-nums;
+  }
+  .step-head h2{margin:0; font-size:17px; font-weight:600; letter-spacing:-.025em;}
+  .step-hint{margin-left:auto; font-size:12px; color:var(--subtle); font-weight:400;}
+
+  /* pyeong slider */
+  .pyeong-display{display:flex; align-items:baseline; gap:4px; margin:0 0 12px;}
+  #pyeongValue{
+    font-size:44px; font-weight:700; letter-spacing:-.04em; line-height:1;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .pyeong-display .unit{font-size:18px; font-weight:500; margin-right:8px; color:var(--ink);}
+  .pyeong-display .sqm{font-size:13px; color:var(--subtle); font-weight:400;}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:28px; margin:0; background:transparent; cursor:pointer; display:block;
+    --fill:48%;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px; border-radius:999px;
+    background:linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill), #E5E5EA var(--fill), #E5E5EA 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:24px; height:24px; margin-top:-10px; border-radius:50%;
+    background:#fff; border:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.22), 0 0 0 .5px rgba(0,0,0,.04);
+  }
+  input[type=range]::-moz-range-track{height:4px; border-radius:999px; background:#E5E5EA;}
+  input[type=range]::-moz-range-progress{height:4px; border-radius:999px; background:var(--accent);}
+  input[type=range]::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%; background:#fff;
+    border:none; box-shadow:0 1px 4px rgba(0,0,0,.22);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:8px;}
+  .range-ticks{display:flex; justify-content:space-between; font-size:12px; color:var(--subtle); margin:0 2px 14px; font-variant-numeric:tabular-nums;}
+
+  .presets{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;}
+  .preset{
+    border:1px solid var(--line); background:var(--fill); border-radius:10px;
+    padding:9px 0; font-size:13px; font-weight:500; color:var(--ink);
+    cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease; font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{border-color:#D2D2D7;}
+  .preset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset.is-active{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+  /* selection cards (building type / region / package / material) */
+  .type-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .type-grid.three{grid-template-columns:repeat(3, 1fr);}
+  .type-opt{
+    text-align:left; background:var(--fill); border:1.5px solid transparent;
+    border-radius:14px; padding:13px 14px 12px; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .type-opt .type-name{display:block; font-size:15px; font-weight:600; letter-spacing:-.02em; color:var(--ink);}
+  .type-opt .type-min{display:block; font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45; word-break:keep-all; font-variant-numeric:tabular-nums;}
+  .type-opt:hover{border-color:#D2D2D7;}
+  .type-opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .type-opt.is-active{background:var(--accent); border-color:var(--accent);}
+  .type-opt.is-active .type-name{color:#fff;}
+  .type-opt.is-active .type-min{color:rgba(255,255,255,.78);}
+
+  /* unit counter rows */
+  .unit-list{display:flex; flex-direction:column;}
+  .unit-row{
+    display:flex; align-items:center; gap:10px;
+    padding:14px 0; border-top:1px solid var(--line);
+  }
+  .unit-row:first-child{border-top:none; padding-top:2px;}
+  .unit-row:last-child{padding-bottom:2px;}
+  .unit-text{flex:1; min-width:0;}
+  .unit-name{display:block; font-size:15px; font-weight:500; letter-spacing:-.015em; color:var(--ink);}
+  .unit-desc{display:block; font-size:13px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .unit-row.is-on .unit-name{font-weight:600;}
+  .unit-row.is-on .unit-desc{color:var(--accent);}
+  .stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto;}
+  .step-btn{
+    width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line); background:var(--fill); color:var(--ink);
+    font-size:18px; font-weight:500; line-height:1;
+    display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .step-btn:hover{background:#E8E8ED;}
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .step-btn:disabled{opacity:.35; cursor:default; transform:none;}
+  .step-count{
+    width:30px; text-align:center; font-size:16px; font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* checkbox list */
+  .option-list{display:flex; flex-direction:column;}
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 0; border-top:1px solid var(--line); cursor:pointer; position:relative;
+  }
+  .opt:first-child{border-top:none; padding-top:2px;}
+  .opt:last-child{padding-bottom:2px;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt-box{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid #C7C7CC; background:#fff; position:relative;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent);}
+  .opt input:checked + .opt-box::after{
+    content:""; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.3l2.7 2.7 5.7-6' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .opt input:focus-visible + .opt-box{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt-text{flex:1; min-width:0;}
+  .opt-name{display:block; font-size:15px; font-weight:500; letter-spacing:-.015em; color:var(--ink);}
+  .opt-desc{display:block; font-size:13px; color:var(--muted); margin-top:2px;}
+  .opt-price{font-size:14px; font-weight:500; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .opt.is-on .opt-name{font-weight:600;}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1.5px solid transparent; background:var(--fill); border-radius:999px;
+    padding:9px 16px; font-size:14px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{border-color:#D2D2D7;}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .chip.is-active{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+  .fineprint{margin:14px 0 0; font-size:12.5px; color:var(--subtle); line-height:1.55; word-break:keep-all;}
+
+  /* ---------- result ---------- */
+  .result{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    scroll-margin-top:16px;
+  }
+  .eyebrow{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .result-amount{
+    margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px;
+    font-size:38px; font-weight:700; letter-spacing:-.045em; line-height:1.15;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .result-amount .tilde{font-size:24px; font-weight:500; color:var(--subtle); margin:0 2px;}
+  .result-amount .won{font-size:19px; font-weight:500; color:var(--muted); margin-left:2px;}
+  .result-amount .won small{font-size:15px; font-weight:400; margin-left:1px;}
+  .result-meta{margin:8px 0 0; font-size:13px; color:var(--muted); font-weight:400; word-break:keep-all;}
+
+  .breakdown{margin-top:20px; padding-top:2px; border-top:1px solid var(--line);}
+  .bd-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; font-size:14px;}
+  .bd-row + .bd-row{border-top:1px solid var(--divider);}
+  .bd-label{color:var(--ink); line-height:1.45;}
+  .bd-label small{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+  .bd-value{font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .bd-value.minus{color:var(--accent);}
+  .bd-row.total{border-top:1px solid var(--line); margin-top:2px; padding-top:14px;}
+  .bd-row.total .bd-label{font-weight:600;}
+  .bd-row.total .bd-value{font-size:15px; font-weight:600;}
+
+  .included{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .included h3{margin:0 0 10px; font-size:12px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .included ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;}
+  .included li{
+    position:relative; padding-left:14px; font-size:12.5px; line-height:1.45; color:var(--muted);
+    word-break:keep-all;
+  }
+  .included li::before{content:"·"; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700;}
+  .result .fineprint{border-top:1px solid var(--line); padding-top:14px; margin-top:16px; color:var(--subtle);}
+
+  /* ---------- footer ---------- */
+  .footer{
+    padding:8px 24px 28px; text-align:center; font-size:12px; color:var(--subtle); line-height:1.75;
+    word-break:keep-all;
+  }
+  .footer strong{color:var(--muted); font-weight:600;}
+  .footer a{color:var(--accent); text-decoration:none;}
+  .footer a:hover{text-decoration:underline;}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-bar{
+    position:sticky; bottom:0; z-index:30;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.86);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  @media (min-width:560px){
+    .sticky-bar{border-radius:0 0 32px 32px;}
+  }
+  .sticky-price{flex:1; min-width:0; line-height:1.25;}
+  .sticky-price span{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sticky-price strong{
+    display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--ink);
+    white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  .cta{
+    flex:0 0 auto; border:none; cursor:pointer;
+    background:var(--accent); color:#fff;
+    border-radius:999px; padding:12px 18px; min-height:46px;
+    font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .cta:hover{background:var(--accent-dark);}
+  .cta:active{transform:scale(.98);}
+  .cta:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px;}
+
+  /* ---------- summary sheet ---------- */
+  .sheet-backdrop{
+    position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.36);
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .sheet-backdrop[hidden]{display:none;}
+  .sheet-backdrop.is-open{opacity:1;}
+  .sheet{
+    width:100%; max-width:430px; background:#fff;
+    border-radius:24px 24px 0 0; padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.16);
+    transform:translateY(18px); transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .sheet-backdrop.is-open .sheet{transform:translateY(0);}
+  .sheet-grip{width:36px; height:4px; border-radius:999px; background:#D2D2D7; margin:2px auto 16px;}
+  .sheet h2{margin:0; font-size:20px; font-weight:700; letter-spacing:-.03em;}
+  .sheet-sub{margin:6px 0 14px; font-size:13px; color:var(--muted);}
+  #summaryText{
+    margin:0; padding:14px 16px; background:var(--bg); border:none; border-radius:14px;
+    font-family:inherit; font-size:13px; line-height:1.66; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; max-height:38vh; overflow-y:auto;
+  }
+  .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .btn{
+    border-radius:999px; padding:14px 10px; font-size:15px; font-weight:600; cursor:pointer;
+    transition:background .15s ease; border:none;
+  }
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .btn.ghost{background:var(--bg); color:var(--ink);}
+  .btn.ghost:hover{background:#E8E8ED;}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sheet-close{
+    display:block; width:100%; margin-top:6px; padding:12px 0;
+    background:none; border:none; font-size:15px; font-weight:500; color:var(--accent); cursor:pointer;
+  }
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:104px; transform:translate(-50%, 8px);
+    z-index:80; pointer-events:none;
+    background:rgba(29,29,31,.92); color:#fff; font-size:13px; font-weight:500;
+    padding:10px 18px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.16);
+    opacity:0; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 48px); text-align:center;
+  }
+  .toast.is-show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:360px){
+    .hero h1{font-size:27px;}
+    .result-amount{font-size:32px;}
+    .cta{padding:12px 14px; font-size:13px;}
+    .sticky-price strong{font-size:17px;}
+    .included ul{grid-template-columns:1fr;}
+    .type-grid.three{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="app">
+
+        <header class="topbar">
+      <strong class="brand-name">일번지홈케어</strong>
+      <span class="topbar-tag">견적 계산기</span>
+    </header>
+
+    <main>
+            <section class="hero">
+        <h1>기종과 대수만 고르시면<br>금액이 바로 나옵니다.</h1>
+        <p class="hero-sub">대구 전역 방문 청소. 에어컨·세탁기 완전분해 세척, 갖고 계신 기종과 대수만 맞게 올려주세요.</p>
+        <p class="hero-meta accent">겨울 특가 · 2in1 15만 · 스탠드 10만 · 가정 벽걸이 2대 10만 · 천장형 1way 7~8만 · 4way 12만</p>
+      </section>
+
+      <form id="quoteForm" novalidate>
+        <!-- 01 에어컨 기종·대수 -->
+        <section class="card step" id="step-aircon" aria-labelledby="airconTitle">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2 id="airconTitle">에어컨 기종 · 대수</h2>
+            <span class="step-hint">2대 이상 시 대당 1만 원 할인</span>
+          </div>
+          <div class="unit-list">
+            <div class="unit-row" data-key="wall">
+              <div class="unit-text"><span class="unit-name">벽걸이</span><span class="unit-desc">60,000원 / 대 · 가정용</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="벽걸이 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">1</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="벽걸이 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-key="stand">
+              <div class="unit-text"><span class="unit-name">스탠드</span><span class="unit-desc">100,000원 / 대 · 겨울 특가</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="스탠드 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="스탠드 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-key="twoinone">
+              <div class="unit-text"><span class="unit-name">2in1</span><span class="unit-desc">150,000원 / 대 · 겨울 특가</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="2in1 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="2in1 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-key="way1">
+              <div class="unit-text"><span class="unit-name">천장형 1way</span><span class="unit-desc">75,000원 / 대 · 공개 7~8만</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="천장형 1way 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="천장형 1way 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-key="way2">
+              <div class="unit-text"><span class="unit-name">천장형 2way</span><span class="unit-desc">100,000원 / 대</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="천장형 2way 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="천장형 2way 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-key="way4">
+              <div class="unit-text"><span class="unit-name">천장형 4way</span><span class="unit-desc">120,000원 / 대</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="dec" aria-label="천장형 4way 대수 줄이기">−</button>
+                <span class="step-count" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-action="inc" aria-label="천장형 4way 대수 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">에어컨을 2대 이상 선택하시면 대당 10,000원씩 자동으로 할인됩니다. (벽걸이 2대 = 100,000원)</p>
+        </section>
+
+        <!-- 02 세탁기·건조기 -->
+        <section class="card step" id="step-extras" aria-labelledby="extrasTitle">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2 id="extrasTitle">세탁기 · 건조기 추가</h2>
+            <span class="step-hint">선택 사항</span>
+          </div>
+          <div class="option-list">
+            <label class="opt">
+              <input type="checkbox" data-extra="topwasher">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">통돌이 세탁기</span><span class="opt-desc">공개 단가 9~10만 원</span></span>
+              <span class="opt-price">+95,000원</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-extra="drum">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">드럼 세탁기</span><span class="opt-desc">데모용 예상 금액</span></span>
+              <span class="opt-price">+120,000원</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-extra="dryer">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">건조기</span><span class="opt-desc">데모용 예상 금액</span></span>
+              <span class="opt-price">+100,000원</span>
+            </label>
+          </div>
+          <p class="fineprint">드럼 세탁기·건조기 금액은 공개되지 않아 데모용 예상치로 넣었습니다. 실제 단가로 교체해 사용하실 수 있습니다.</p>
+        </section>
+
+        <!-- 03 희망 일정 -->
+        <section class="card step" id="step-schedule" aria-labelledby="scheduleTitle">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <h2 id="scheduleTitle">희망 일정</h2>
+          </div>
+          <div class="chips" role="group" aria-label="희망 일정">
+            <button type="button" class="chip" data-schedule="가능한 빨리">가능한 빨리</button>
+            <button type="button" class="chip is-active" data-schedule="이번 주">이번 주</button>
+            <button type="button" class="chip" data-schedule="다음 주">다음 주</button>
+            <button type="button" class="chip" data-schedule="주말">주말</button>
+            <button type="button" class="chip" data-schedule="날짜 협의">날짜 협의</button>
+          </div>
+          <p class="fineprint">정확한 방문 가능일은 상담 후 안내됩니다.</p>
+        </section>
+      </form>
+
+      <!-- 결과 -->
+      <section class="result card" id="result" aria-live="polite" aria-labelledby="resultTitle">
+        <p class="eyebrow" id="resultTitle">겨울 특가 예상 금액</p>
+        <p class="result-amount">
+          <span id="priceTotal">60,000</span><span class="won">원</span>
+        </p>
+        <p class="result-meta" id="resultMeta">벽걸이 1대 · 이번 주</p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="included">
+          <h3>진행 안내</h3>
+          <ul>
+            <li>에어컨 2대 이상 대당 10,000원 할인</li>
+            <li>겨울 특가 기준 · 현장 상태에 따라 달라질 수 있음</li>
+            <li>대구 전역 방문 · 일정은 상담 후 확정</li>
+            <li>기종이 애매하면 사진으로 확인</li>
+          </ul>
+        </div>
+
+        <p class="fineprint" id="resultNote">일번지홈케어가 공개한 겨울 특가(2in1 15만 · 스탠드 10만 · 가정 벽걸이 2대 10만 · 천장형 1way 7~8만 · 2way 10만 · 4way 12만 · 통돌이 세탁기 9~10만)를 기준으로 계산한 예상 금액입니다. 드럼 세탁기·건조기 금액은 데모용 예상치이며, 현장 기종·상태에 따라 달라질 수 있습니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>일번지홈케어</strong> · 대구 전역<br>
+      에어컨 · 세탁기 분해청소<br>
+      문의는 인스타그램 DM <strong>@jeonsanggyu63</strong> · <a href="https://open.kakao.com/o/sPuB5UE" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+    </footer>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="sticky-price">
+        <span>겨울 특가 예상 금액</span>
+        <strong id="stickyPrice">60,000원</strong>
+      </div>
+      <button type="button" class="cta" id="openSummary">선택 내역 복사·공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- 견적 요약 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="sheetTitle">견적 내용 확인</h2>
+    <p class="sheet-sub">아래 내용을 복사해서 상담할 때 보내주세요.</p>
+    <pre id="summaryText"></pre>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+      <button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+    <button type="button" class="sheet-close" id="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var AIRCON = {
+    wall:     { label: '벽걸이',      unit: 60000,  max: 6 },
+    stand:    { label: '스탠드',      unit: 100000, max: 4 },
+    twoinone: { label: '2in1',       unit: 150000, max: 4 },
+    way1:     { label: '천장형 1way', unit: 75000,  max: 4 },
+    way2:     { label: '천장형 2way', unit: 100000, max: 4 },
+    way4:     { label: '천장형 4way', unit: 120000, max: 4 }
+  };
+  var AIRCON_ORDER = ['wall', 'stand', 'twoinone', 'way1', 'way2', 'way4'];
+
+  var EXTRAS = {
+    topwasher: { label: '통돌이 세탁기', price: 95000 },
+    drum:      { label: '드럼 세탁기',   price: 120000 },
+    dryer:     { label: '건조기',       price: 100000 }
+  };
+  var EXTRA_ORDER = ['topwasher', 'drum', 'dryer'];
+
+  var BULK_DISCOUNT = 10000;
+
+  var state = {
+    counts: { wall: 1, stand: 0, twoinone: 0, way1: 0, way2: 0, way4: 0 },
+    extras: {},
+    schedule: '이번 주'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var breakdownEl = $('breakdown');
+  var resultMetaEl = $('resultMeta');
+  var priceTotalEl = $('priceTotal');
+  var stickyPriceEl = $('stickyPrice');
+  var summaryTextEl = $('summaryText');
+  var toastEl = $('toast');
+  var backdropEl = $('sheetBackdrop');
+  var openBtn = $('openSummary');
+  var copyBtn = $('copyBtn');
+  var shareBtn = $('shareBtn');
+  var closeBtn = $('closeSheet');
+  var lastFocused = null;
+  var toastTimer = null;
+
+  function won(n) { return n.toLocaleString('ko-KR'); }
+
+  function calc() {
+    var items = [];
+    var units = 0;
+    var airconTotal = 0;
+    AIRCON_ORDER.forEach(function (k) {
+      var n = state.counts[k];
+      if (n > 0) {
+        var line = n * AIRCON[k].unit;
+        units += n;
+        airconTotal += line;
+        items.push({ key: k, label: AIRCON[k].label, count: n, unit: AIRCON[k].unit, total: line });
+      }
+    });
+    var extras = [];
+    var extraTotal = 0;
+    EXTRA_ORDER.forEach(function (k) {
+      if (state.extras[k]) {
+        extras.push({ key: k, label: EXTRAS[k].label, price: EXTRAS[k].price });
+        extraTotal += EXTRAS[k].price;
+      }
+    });
+    var discount = units >= 2 ? units * BULK_DISCOUNT : 0;
+    var total = airconTotal + extraTotal - discount;
+    if (total < 0) total = 0;
+    return {
+      items: items, units: units, airconTotal: airconTotal,
+      extras: extras, extraTotal: extraTotal,
+      discount: discount, total: total
+    };
+  }
+
+  function row(label, note, value, isTotal, cls) {
+    return '<div class="bd-row' + (isTotal ? ' total' : '') + '">' +
+      '<span class="bd-label">' + escapeHtml(label) +
+      (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value' + (cls ? ' ' + cls : '') + '">' + escapeHtml(value) + '</span></div>';
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function metaText(c) {
+    var parts = [];
+    c.items.forEach(function (i) { parts.push(i.label + ' ' + i.count + '대'); });
+    c.extras.forEach(function (e) { parts.push(e.label); });
+    if (parts.length === 0) return '기종을 선택해 주세요 · ' + state.schedule;
+    parts.push(state.schedule);
+    return parts.join(' · ');
+  }
+
+  function render() {
+    var c = calc();
+
+    // unit rows (counts, disabled states, active highlight)
+    Array.prototype.forEach.call(document.querySelectorAll('.unit-row'), function (rowEl) {
+      var key = rowEl.dataset.key;
+      var n = state.counts[key];
+      rowEl.classList.toggle('is-on', n > 0);
+      rowEl.querySelector('.step-count').textContent = n;
+      rowEl.querySelector('[data-action=dec]').disabled = n <= 0;
+      rowEl.querySelector('[data-action=inc]').disabled = n >= AIRCON[key].max;
+    });
+
+    // schedule active
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+      b.classList.toggle('is-active', b.dataset.schedule === state.schedule);
+    });
+
+    // amount
+    priceTotalEl.textContent = won(c.total);
+    stickyPriceEl.textContent = won(c.total) + '원';
+    resultMetaEl.textContent = metaText(c);
+
+    // breakdown
+    var rows = [];
+    c.items.forEach(function (i) {
+      rows.push(row(i.label + ' × ' + i.count + '대', won(i.unit) + '원 × ' + i.count + '대', won(i.total) + '원'));
+    });
+    c.extras.forEach(function (e) {
+      rows.push(row(e.label, '추가 옵션', '+' + won(e.price) + '원'));
+    });
+    if (c.items.length === 0 && c.extras.length === 0) {
+      rows.push(row('선택 내역', '기종을 1대 이상 선택해 주세요', '0원'));
+    }
+    if (c.discount > 0) {
+      rows.push(row('2대 이상 할인', '에어컨 ' + c.units + '대 × 10,000원', '-' + won(c.discount) + '원', false, 'minus'));
+    }
+    rows.push(row('합계', c.items.length + c.extras.length === 0 ? '선택 없음' : (c.discount > 0 ? '할인 반영' : '선택 내역 기준'), won(c.total) + '원', true));
+    breakdownEl.innerHTML = rows.join('');
+
+    // summary
+    summaryTextEl.textContent = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    c = c || calc();
+    var lines = ['[일번지홈케어 에어컨·세탁기 분해청소 예상 견적]'];
+    if (c.items.length) {
+      lines.push('· 에어컨: ' + c.items.map(function (i) { return i.label + ' ' + i.count + '대'; }).join(', ') + ' (총 ' + c.units + '대)');
+    } else {
+      lines.push('· 에어컨: 없음');
+    }
+    lines.push('· 세탁기·건조기: ' + (c.extras.length ? c.extras.map(function (e) { return e.label; }).join(', ') : '없음'));
+    lines.push('· 희망 일정: ' + state.schedule);
+    if (c.discount > 0) lines.push('· 2대 이상 할인: -' + won(c.discount) + '원 (에어컨 ' + c.units + '대 × 10,000원)');
+    c.items.forEach(function (i) {
+      lines.push('  - ' + i.label + ' ' + won(i.unit) + '원 × ' + i.count + '대 = ' + won(i.total) + '원');
+    });
+    c.extras.forEach(function (e) {
+      lines.push('  - ' + e.label + ' +' + won(e.price) + '원');
+    });
+    lines.push('· 예상 금액: ' + won(c.total) + '원');
+    lines.push('※ 공개된 겨울 특가 기준 예상 금액이며, 현장 확인 후 확정됩니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- events ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.unit-row'), function (rowEl) {
+    var key = rowEl.dataset.key;
+    rowEl.querySelector('[data-action=dec]').addEventListener('click', function () {
+      if (state.counts[key] > 0) { state.counts[key] -= 1; render(); }
+    });
+    rowEl.querySelector('[data-action=inc]').addEventListener('click', function () {
+      if (state.counts[key] < AIRCON[key].max) { state.counts[key] += 1; render(); }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.opt input[data-extra]'), function (input) {
+    input.addEventListener('change', function () {
+      state.extras[input.dataset.extra] = input.checked;
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () {
+      state.schedule = b.dataset.schedule;
+      render();
+    });
+  });
+
+  /* ---------- toast ---------- */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- clipboard ---------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) {
+          resolve(false);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* ---------- sheet ---------- */
+  function openSheet() {
+    lastFocused = document.activeElement;
+    summaryTextEl.textContent = buildSummary();
+    backdropEl.hidden = false;
+    requestAnimationFrame(function () { backdropEl.classList.add('is-open'); });
+    setTimeout(function () { copyBtn.focus(); }, 60);
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    backdropEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(function () { backdropEl.hidden = true; }, 200);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdropEl.addEventListener('click', function (e) {
+    if (e.target === backdropEl) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !backdropEl.hidden) closeSheet();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    copyText(buildSummary()).then(function (ok) {
+      if (ok) {
+        copyBtn.textContent = '복사됨';
+        showToast('선택 내역이 복사되었습니다.');
+        setTimeout(function () { copyBtn.textContent = '복사하기'; }, 1600);
+      } else {
+        showToast('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.');
+      }
+    });
+  });
+
+  shareBtn.addEventListener('click', function () {
+    var text = buildSummary();
+    if (navigator.share) {
+      navigator.share({ title: '일번지홈케어 에어컨·세탁기 청소 예상 견적', text: text }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(text).then(function (ok) {
+          showToast(ok ? '공유 대신 복사되었습니다.' : '공유를 사용할 수 없습니다.');
+        });
+      });
+    } else {
+      copyText(text).then(function (ok) {
+        showToast(ok ? '공유가 지원되지 않아 복사했습니다.' : '공유를 사용할 수 없습니다.');
+      });
+    }
+  });
+
+  /* ---------- init ---------- */
+  render();
+})();
+</script>
+</body>
+</html>

@@ -5,19 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>견적 계산기 데모</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7F6F2;color:#1B1F1C;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;}
-  main{width:100%;max-width:430px;padding:32px 24px;}
-  h1{font-size:20px;margin:0 0 8px;}
-  p{color:#6E746D;font-size:14px;line-height:1.6;margin:0 0 20px;}
-  a{display:block;padding:16px 18px;background:#fff;border:1px solid #E8E5DC;border-radius:16px;text-decoration:none;color:#1B1F1C;font-weight:600;}
-  a span{display:block;margin-top:4px;color:#6E746D;font-size:13px;font-weight:400;}
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; justify-content:center; background:#F5F5F7; color:#1D1D1F;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+    line-height:1.5; letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  }
+  main{width:100%; max-width:430px; padding:56px 20px 40px;}
+  h1{font-size:28px; line-height:1.2; margin:0 0 8px; font-weight:700; letter-spacing:-.04em;}
+  .lead{color:#6E6E73; font-size:15px; line-height:1.55; margin:0 0 24px;}
+  .list{background:#FFFFFF; border:1px solid #E5E5EA; border-radius:18px; overflow:hidden;}
+  .list a{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:18px 20px; text-decoration:none; color:#1D1D1F;
+    border-top:1px solid #E5E5EA; transition:background .15s ease;
+  }
+  .list a:first-child{border-top:none;}
+  .list a:hover{background:#F5F5F7;}
+  .list a:focus-visible{outline:2px solid #0071E3; outline-offset:-2px;}
+  .list .txt{flex:1; min-width:0;}
+  .list .name{display:block; font-size:16px; font-weight:600; letter-spacing:-.02em;}
+  .list .desc{display:block; margin-top:2px; color:#6E6E73; font-size:13px; font-weight:400; line-height:1.45; word-break:keep-all;}
+  .list .chev{flex:0 0 auto; color:#C7C7CC; font-size:20px; line-height:1; font-weight:400;}
+  .foot{margin:20px 4px 0; color:#86868B; font-size:12px; line-height:1.6;}
 </style>
 </head>
 <body>
 <main>
   <h1>견적 계산기 데모</h1>
-  <p>업체별 모바일 견적 계산기 데모 페이지 모음입니다.</p>
-  <a href="./haruoneone/">하루한집 입주청소 견적 계산기<span>대구 입주청소 · 평수와 옵션으로 예상 견적 확인</span></a>
+  <p class="lead">업체별 모바일 견적 계산기 데모 페이지 모음입니다.</p>
+  <nav class="list" aria-label="데모 목록">
+    <a href="./haruoneone/">
+      <span class="txt"><span class="name">하루한집 · 입주청소</span><span class="desc">대구 입주청소 · 평수와 옵션으로 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./ilbeonji/">
+      <span class="txt"><span class="name">일번지홈케어 · 에어컨·세탁기 분해청소</span><span class="desc">대구 전역 · 기종별 대수와 겨울 특가로 예상 금액 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./0pro/">
+      <span class="txt"><span class="name">영프로홈케어 · 에어컨·세탁기·건조기</span><span class="desc">대구 달서·달성·경산 · 기종·대수·방문 지역으로 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./julcare/">
+      <span class="txt"><span class="name">줄케어 · 줄눈·실리콘</span><span class="desc">대구 달서구 · 패키지·시공 구역·재료로 예상 견적 범위 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </nav>
+  <p class="foot">각 페이지의 금액은 업체 공개 단가 또는 데모용 예상치 기준입니다.</p>
 </main>
 </body>
 </html>
