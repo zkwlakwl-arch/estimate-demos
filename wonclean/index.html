@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>원크린 견적 계산기 · 평택 에어컨·가전 분해청소</title>
+<meta name="description" content="경기 평택 원크린 에어컨청소. 기종과 대수, 단골 할인을 고르시면 예상 금액을 바로 확인할 수 있습니다.">
+<style>  :root{
+    --bg:#F5F5F7;
+    --surface:#FFFFFF;
+    --ink:#1D1D1F;
+    --muted:#6E6E73;
+    --subtle:#86868B;
+    --line:#E5E5EA;
+    --divider:#F0F0F2;
+    --accent:#0071E3;
+    --accent-dark:#0062C4;
+    --fill:#F5F5F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR","Liberation Sans",Arial,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit; color:inherit; letter-spacing:inherit;}
+  .page{min-height:100vh; display:flex; justify-content:center; padding:0;}
+  .app{
+    width:100%;
+    max-width:430px;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  @media (min-width:560px){
+    .page{padding:32px 16px 0;}
+    .app{
+      min-height:calc(100vh - 32px);
+      border:1px solid var(--line);
+      border-bottom:none;
+      border-radius:32px 32px 0 0;
+      overflow:clip;
+      box-shadow:0 24px 60px rgba(0,0,0,.06);
+    }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:24px 24px 0;
+  }
+  .brand-name{font-size:17px; font-weight:600; letter-spacing:-.02em; color:var(--ink);}
+  .topbar-tag{font-size:12px; font-weight:400; color:var(--subtle);}
+
+  main{padding:0 16px 24px; flex:1;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:32px 8px 28px;}
+  .hero h1{
+    margin:0; font-size:30px; line-height:1.24; font-weight:700;
+    letter-spacing:-.045em; word-break:keep-all; color:var(--ink);
+  }
+  .hero-sub{
+    margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.55;
+    word-break:keep-all; letter-spacing:-.01em;
+  }
+  .hero-meta{
+    margin:14px 0 0; font-size:13px; color:var(--subtle); line-height:1.5;
+    word-break:keep-all;
+  }
+  .hero-meta.accent{color:var(--accent);}
+
+  /* ---------- cards / steps ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .step-head{display:flex; align-items:baseline; gap:8px; margin-bottom:16px;}
+  .step-no{
+    font-size:13px; font-weight:600; color:var(--subtle);
+    font-variant-numeric:tabular-nums;
+  }
+  .step-head h2{margin:0; font-size:17px; font-weight:600; letter-spacing:-.025em;}
+  .step-hint{margin-left:auto; font-size:12px; color:var(--subtle); font-weight:400;}
+
+  /* pyeong slider */
+  .pyeong-display{display:flex; align-items:baseline; gap:4px; margin:0 0 12px;}
+  #pyeongValue{
+    font-size:44px; font-weight:700; letter-spacing:-.04em; line-height:1;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .pyeong-display .unit{font-size:18px; font-weight:500; margin-right:8px; color:var(--ink);}
+  .pyeong-display .sqm{font-size:13px; color:var(--subtle); font-weight:400;}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:28px; margin:0; background:transparent; cursor:pointer; display:block;
+    --fill:48%;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px; border-radius:999px;
+    background:linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill), #E5E5EA var(--fill), #E5E5EA 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:24px; height:24px; margin-top:-10px; border-radius:50%;
+    background:#fff; border:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.22), 0 0 0 .5px rgba(0,0,0,.04);
+  }
+  input[type=range]::-moz-range-track{height:4px; border-radius:999px; background:#E5E5EA;}
+  input[type=range]::-moz-range-progress{height:4px; border-radius:999px; background:var(--accent);}
+  input[type=range]::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%; background:#fff;
+    border:none; box-shadow:0 1px 4px rgba(0,0,0,.22);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:8px;}
+  .range-ticks{display:flex; justify-content:space-between; font-size:12px; color:var(--subtle); margin:0 2px 14px; font-variant-numeric:tabular-nums;}
+
+  .presets{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;}
+  .preset{
+    border:1px solid var(--line); background:var(--fill); border-radius:10px;
+    padding:9px 0; font-size:13px; font-weight:500; color:var(--ink);
+    cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease; font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{border-color:#D2D2D7;}
+  .preset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset.is-active{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+  /* selection cards (building type / region / package / material) */
+  .type-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .type-grid.three{grid-template-columns:repeat(3, 1fr);}
+  .type-opt{
+    text-align:left; background:var(--fill); border:1.5px solid transparent;
+    border-radius:14px; padding:13px 14px 12px; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .type-opt .type-name{display:block; font-size:15px; font-weight:600; letter-spacing:-.02em; color:var(--ink);}
+  .type-opt .type-min{display:block; font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45; word-break:keep-all; font-variant-numeric:tabular-nums;}
+  .type-opt:hover{border-color:#D2D2D7;}
+  .type-opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .type-opt.is-active{background:var(--accent); border-color:var(--accent);}
+  .type-opt.is-active .type-name{color:#fff;}
+  .type-opt.is-active .type-min{color:rgba(255,255,255,.78);}
+
+  /* unit counter rows */
+  .unit-list{display:flex; flex-direction:column;}
+  .unit-row{
+    display:flex; align-items:center; gap:10px;
+    padding:14px 0; border-top:1px solid var(--line);
+  }
+  .unit-row:first-child{border-top:none; padding-top:2px;}
+  .unit-row:last-child{padding-bottom:2px;}
+  .unit-text{flex:1; min-width:0;}
+  .unit-name{display:block; font-size:15px; font-weight:500; letter-spacing:-.015em; color:var(--ink);}
+  .unit-desc{display:block; font-size:13px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .unit-row.is-on .unit-name{font-weight:600;}
+  .unit-row.is-on .unit-desc{color:var(--accent);}
+  .stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto;}
+  .step-btn{
+    width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line); background:var(--fill); color:var(--ink);
+    font-size:18px; font-weight:500; line-height:1;
+    display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .step-btn:hover{background:#E8E8ED;}
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .step-btn:disabled{opacity:.35; cursor:default; transform:none;}
+  .step-count{
+    width:30px; text-align:center; font-size:16px; font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* checkbox list */
+  .option-list{display:flex; flex-direction:column;}
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 0; border-top:1px solid var(--line); cursor:pointer; position:relative;
+  }
+  .opt:first-child{border-top:none; padding-top:2px;}
+  .opt:last-child{padding-bottom:2px;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt-box{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid #C7C7CC; background:#fff; position:relative;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent);}
+  .opt input:checked + .opt-box::after{
+    content:""; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.3l2.7 2.7 5.7-6' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .opt input:focus-visible + .opt-box{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt-text{flex:1; min-width:0;}
+  .opt-name{display:block; font-size:15px; font-weight:500; letter-spacing:-.015em; color:var(--ink);}
+  .opt-desc{display:block; font-size:13px; color:var(--muted); margin-top:2px;}
+  .opt-price{font-size:14px; font-weight:500; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .opt.is-on .opt-name{font-weight:600;}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1.5px solid transparent; background:var(--fill); border-radius:999px;
+    padding:9px 16px; font-size:14px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{border-color:#D2D2D7;}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .chip.is-active{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+  .fineprint{margin:14px 0 0; font-size:12.5px; color:var(--subtle); line-height:1.55; word-break:keep-all;}
+
+  /* ---------- result ---------- */
+  .result{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    scroll-margin-top:16px;
+  }
+  .eyebrow{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .result-amount{
+    margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px;
+    font-size:38px; font-weight:700; letter-spacing:-.045em; line-height:1.15;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .result-amount .tilde{font-size:24px; font-weight:500; color:var(--subtle); margin:0 2px;}
+  .result-amount .won{font-size:19px; font-weight:500; color:var(--muted); margin-left:2px;}
+  .result-amount .won small{font-size:15px; font-weight:400; margin-left:1px;}
+  .result-meta{margin:8px 0 0; font-size:13px; color:var(--muted); font-weight:400; word-break:keep-all;}
+
+  .breakdown{margin-top:20px; padding-top:2px; border-top:1px solid var(--line);}
+  .bd-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; font-size:14px;}
+  .bd-row + .bd-row{border-top:1px solid var(--divider);}
+  .bd-label{color:var(--ink); line-height:1.45;}
+  .bd-label small{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+  .bd-value{font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .bd-value.minus{color:var(--accent);}
+  .bd-row.total{border-top:1px solid var(--line); margin-top:2px; padding-top:14px;}
+  .bd-row.total .bd-label{font-weight:600;}
+  .bd-row.total .bd-value{font-size:15px; font-weight:600;}
+
+  .included{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .included h3{margin:0 0 10px; font-size:12px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .included ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;}
+  .included li{
+    position:relative; padding-left:14px; font-size:12.5px; line-height:1.45; color:var(--muted);
+    word-break:keep-all;
+  }
+  .included li::before{content:"·"; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700;}
+  .result .fineprint{border-top:1px solid var(--line); padding-top:14px; margin-top:16px; color:var(--subtle);}
+
+  /* ---------- footer ---------- */
+  .footer{
+    padding:8px 24px 28px; text-align:center; font-size:12px; color:var(--subtle); line-height:1.75;
+    word-break:keep-all;
+  }
+  .footer strong{color:var(--muted); font-weight:600;}
+  .footer a{color:var(--accent); text-decoration:none;}
+  .footer a:hover{text-decoration:underline;}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-bar{
+    position:sticky; bottom:0; z-index:30;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.86);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  @media (min-width:560px){
+    .sticky-bar{border-radius:0 0 32px 32px;}
+  }
+  .sticky-price{flex:1; min-width:0; line-height:1.25;}
+  .sticky-price span{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sticky-price strong{
+    display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--ink);
+    white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  .cta{
+    flex:0 0 auto; border:none; cursor:pointer;
+    background:var(--accent); color:#fff;
+    border-radius:999px; padding:12px 18px; min-height:46px;
+    font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .cta:hover{background:var(--accent-dark);}
+  .cta:active{transform:scale(.98);}
+  .cta:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px;}
+
+  /* ---------- summary sheet ---------- */
+  .sheet-backdrop{
+    position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.36);
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .sheet-backdrop[hidden]{display:none;}
+  .sheet-backdrop.is-open{opacity:1;}
+  .sheet{
+    width:100%; max-width:430px; background:#fff;
+    border-radius:24px 24px 0 0; padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.16);
+    transform:translateY(18px); transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .sheet-backdrop.is-open .sheet{transform:translateY(0);}
+  .sheet-grip{width:36px; height:4px; border-radius:999px; background:#D2D2D7; margin:2px auto 16px;}
+  .sheet h2{margin:0; font-size:20px; font-weight:700; letter-spacing:-.03em;}
+  .sheet-sub{margin:6px 0 14px; font-size:13px; color:var(--muted);}
+  #summaryText{
+    margin:0; padding:14px 16px; background:var(--bg); border:none; border-radius:14px;
+    font-family:inherit; font-size:13px; line-height:1.66; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; max-height:38vh; overflow-y:auto;
+  }
+  .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .btn{
+    border-radius:999px; padding:14px 10px; font-size:15px; font-weight:600; cursor:pointer;
+    transition:background .15s ease; border:none;
+  }
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .btn.ghost{background:var(--bg); color:var(--ink);}
+  .btn.ghost:hover{background:#E8E8ED;}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sheet-close{
+    display:block; width:100%; margin-top:6px; padding:12px 0;
+    background:none; border:none; font-size:15px; font-weight:500; color:var(--accent); cursor:pointer;
+  }
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:104px; transform:translate(-50%, 8px);
+    z-index:80; pointer-events:none;
+    background:rgba(29,29,31,.92); color:#fff; font-size:13px; font-weight:500;
+    padding:10px 18px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.16);
+    opacity:0; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 48px); text-align:center;
+  }
+  .toast.is-show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:360px){
+    .hero h1{font-size:27px;}
+    .result-amount{font-size:32px;}
+    .cta{padding:12px 14px; font-size:13px;}
+    .sticky-price strong{font-size:17px;}
+    .included ul{grid-template-columns:1fr;}
+    .type-grid.three{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+  /* ---------- additions (batch 3) ---------- */
+  .switch-row{display:flex; align-items:center; gap:14px;}
+  .switch-text{flex:1; min-width:0;}
+  .switch-name{display:block; font-size:15px; font-weight:500; letter-spacing:-.015em; color:var(--ink);}
+  .switch-desc{display:block; font-size:13px; color:var(--muted); margin-top:2px; line-height:1.45;}
+  .switch{
+    position:relative; flex:0 0 auto; width:51px; height:31px; border-radius:999px;
+    background:#E5E5EA; border:none; cursor:pointer; padding:0;
+    transition:background .2s ease;
+  }
+  .switch::after{
+    content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.04);
+    transition:transform .2s ease;
+  }
+  .switch[aria-checked="true"]{background:var(--accent);}
+  .switch[aria-checked="true"]::after{transform:translateX(20px);}
+  .switch:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .fineprint.note-line{margin-top:10px;}
+  .result-amount .tilde.up{margin-left:1px; margin-right:0;}
+  /* keep option card text top-aligned when descriptions differ in length */
+  .type-opt{display:flex; flex-direction:column; align-items:flex-start;}
+  .result-amount.is-long{font-size:28px; letter-spacing:-.04em;}
+  .result-amount.is-long .won{font-size:16px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="app">
+
+    <header class="topbar">
+      <strong class="brand-name">원크린</strong>
+      <span class="topbar-tag">견적 계산기</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>기종별로 눌러보시면<br>금액이 바로 나옵니다.</h1>
+        <p class="hero-sub">평택 에어컨·가전 분해청소. 에어컨부터 세탁기, 공기청정기까지 한 번에 진행합니다.</p>
+        <p class="hero-meta">기종별 금액은 공개되어 있지 않아 데모용 예상치로 계산합니다. 실제 단가표로 바꿔 사용하실 수 있습니다.</p>
+      </section>
+
+      <form id="quoteForm" novalidate>
+        <!-- 01 기종과 대수 -->
+        <section class="card step" id="step-units" aria-labelledby="unitsTitle">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2 id="unitsTitle">기종과 대수</h2>
+            <span class="step-hint">여러 기종 가능</span>
+          </div>
+          <div class="unit-list">
+            <div class="unit-row" data-unit="wall">
+              <div class="unit-text"><span class="unit-name">벽걸이 에어컨</span><span class="unit-desc">70,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="벽걸이 에어컨 대수 줄이기">−</button>
+                <span class="step-count" data-count="wall" aria-live="polite">1</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="벽걸이 에어컨 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="stand">
+              <div class="unit-text"><span class="unit-name">스탠드 에어컨</span><span class="unit-desc">110,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="스탠드 에어컨 대수 줄이기">−</button>
+                <span class="step-count" data-count="stand" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="스탠드 에어컨 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="twoinone">
+              <div class="unit-text"><span class="unit-name">2in1 에어컨</span><span class="unit-desc">160,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="2in1 에어컨 대수 줄이기">−</button>
+                <span class="step-count" data-count="twoinone" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="2in1 에어컨 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="ceiling">
+              <div class="unit-text"><span class="unit-name">천장형 시스템에어컨</span><span class="unit-desc">120,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="천장형 시스템에어컨 대수 줄이기">−</button>
+                <span class="step-count" data-count="ceiling" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="천장형 시스템에어컨 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="topload">
+              <div class="unit-text"><span class="unit-name">통돌이 세탁기</span><span class="unit-desc">90,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="통돌이 세탁기 대수 줄이기">−</button>
+                <span class="step-count" data-count="topload" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="통돌이 세탁기 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="drum">
+              <div class="unit-text"><span class="unit-name">드럼 세탁기</span><span class="unit-desc">130,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="드럼 세탁기 대수 줄이기">−</button>
+                <span class="step-count" data-count="drum" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="드럼 세탁기 대수 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" data-unit="airpurifier">
+              <div class="unit-text"><span class="unit-name">공기청정기</span><span class="unit-desc">60,000원</span></div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="공기청정기 대수 줄이기">−</button>
+                <span class="step-count" data-count="airpurifier" aria-live="polite">0</span>
+                <button type="button" class="step-btn" data-step="1" aria-label="공기청정기 대수 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">모든 금액이 데모용 예상치입니다. 실제 단가표를 주시면 그대로 바꿔드릴 수 있습니다.</p>
+        </section>
+
+        <!-- 02 단골 할인 -->
+        <section class="card step" id="step-discount" aria-labelledby="discountTitle">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2 id="discountTitle">단골 할인</h2>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">
+              <span class="switch-name">단골 고객 할인</span>
+              <span class="switch-desc">이전에 이용하신 고객은 10,000원 빠집니다</span>
+            </div>
+            <button type="button" class="switch" id="loyaltySwitch" role="switch" aria-checked="false" aria-labelledby="discountTitle"></button>
+          </div>
+        </section>
+
+        <!-- 03 희망 일정 -->
+        <section class="card step" id="step-schedule" aria-labelledby="scheduleTitle">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <h2 id="scheduleTitle">희망 일정</h2>
+          </div>
+          <div class="chips" role="group" aria-label="희망 일정">
+            <button type="button" class="chip is-active" data-schedule="이번 주">이번 주</button>
+            <button type="button" class="chip" data-schedule="다음 주">다음 주</button>
+            <button type="button" class="chip" data-schedule="2주 뒤">2주 뒤</button>
+            <button type="button" class="chip" data-schedule="날짜 협의">날짜 협의</button>
+          </div>
+          <p class="fineprint">정확한 방문 시간은 예약 후 안내됩니다.</p>
+        </section>
+      </form>
+
+      <!-- 결과 -->
+      <section class="result card" id="result" aria-live="polite" aria-labelledby="resultTitle">
+        <p class="eyebrow" id="resultTitle">예상 금액</p>
+        <p class="result-amount" id="amountBox"></p>
+        <p class="result-meta" id="resultMeta"></p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="included">
+          <h3>진행 안내</h3>
+          <ul>
+            <li>에어컨 · 세탁기 완전 분해</li>
+            <li>공기청정기 분해 청소</li>
+            <li>평택 전 지역 방문</li>
+            <li>단골 고객 10,000원 할인</li>
+          </ul>
+        </div>
+
+        <p class="fineprint" id="resultNote">기종별 금액과 단골 할인은 데모용 예상치입니다. 실제 단가표로 교체해 사용하실 수 있고, 최종 금액은 현장 확인 후 확정됩니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>원크린 에어컨청소</strong> · 경기 평택<br>
+      에어컨 · 세탁기 · 공기청정기 분해청소<br>
+      문의는 인스타그램 DM <strong>@won_clean</strong> · <a href="https://open.kakao.com/o/smbhazmg" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+    </footer>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="sticky-price">
+        <span>예상 금액</span>
+        <strong id="stickyPrice">-</strong>
+      </div>
+      <button type="button" class="cta" id="openSummary">선택 내역 복사·공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- 견적 요약 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="sheetTitle">견적 내용 확인</h2>
+    <p class="sheet-sub">아래 내용을 복사해서 상담할 때 보내주세요.</p>
+    <pre id="summaryText"></pre>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+      <button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+    <button type="button" class="sheet-close" id="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SHARE_TITLE = '원크린 분해청소 예상 금액';
+
+  var UNITS = {
+    wall:        { label: '벽걸이 에어컨',       price: 70000 },
+    stand:       { label: '스탠드 에어컨',       price: 110000 },
+    twoinone:    { label: '2in1 에어컨',         price: 160000 },
+    ceiling:     { label: '천장형 시스템에어컨', price: 120000 },
+    topload:     { label: '통돌이 세탁기',       price: 90000 },
+    drum:        { label: '드럼 세탁기',         price: 130000 },
+    airpurifier: { label: '공기청정기',          price: 60000 }
+  };
+  var UNIT_ORDER = ['wall', 'stand', 'twoinone', 'ceiling', 'topload', 'drum', 'airpurifier'];
+
+  var LOYALTY_DISCOUNT = 10000;
+  var UNIT_MAX = 5;
+
+  var state = {
+    counts: { wall: 1, stand: 0, twoinone: 0, ceiling: 0, topload: 0, drum: 0, airpurifier: 0 },
+    loyalty: false,
+    schedule: '이번 주'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var breakdownEl = $('breakdown');
+  var resultMetaEl = $('resultMeta');
+  var amountBoxEl = $('amountBox');
+  var stickyPriceEl = $('stickyPrice');
+  var loyaltySwitch = $('loyaltySwitch');
+
+  function won(n) { return n.toLocaleString('ko-KR'); }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function calc() {
+    var lines = [];
+    var sum = 0;
+    var units = 0;
+    UNIT_ORDER.forEach(function (k) {
+      var c = state.counts[k];
+      if (!c) return;
+      var u = UNITS[k];
+      var total = u.price * c;
+      sum += total;
+      units += c;
+      lines.push({ key: k, label: u.label, count: c, unit: u.price, total: total });
+    });
+    var discount = state.loyalty && sum > 0 ? LOYALTY_DISCOUNT : 0;
+    var low = sum - discount;
+    if (low < 0) low = 0;
+    return { lines: lines, sum: sum, units: units, discount: discount, low: low };
+  }
+
+  function row(label, note, value, isTotal, cls) {
+    return '<div class="bd-row' + (isTotal ? ' total' : '') + '">' +
+      '<span class="bd-label">' + escapeHtml(label) +
+      (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value' + (cls ? ' ' + cls : '') + '">' + escapeHtml(value) + '</span></div>';
+  }
+
+  function render() {
+    var c = calc();
+
+    UNIT_ORDER.forEach(function (k) {
+      var el = document.querySelector('[data-count="' + k + '"]');
+      if (el) el.textContent = state.counts[k];
+      var rowEl = document.querySelector('.unit-row[data-unit="' + k + '"]');
+      if (rowEl) {
+        rowEl.classList.toggle('is-on', state.counts[k] > 0);
+        var dec = rowEl.querySelector('[data-step="-1"]');
+        var inc = rowEl.querySelector('[data-step="1"]');
+        if (dec) dec.disabled = state.counts[k] <= 0;
+        if (inc) inc.disabled = state.counts[k] >= UNIT_MAX;
+      }
+    });
+
+    loyaltySwitch.setAttribute('aria-checked', state.loyalty ? 'true' : 'false');
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-schedule]'), function (b) {
+      b.classList.toggle('is-active', b.dataset.schedule === state.schedule);
+    });
+
+    if (c.units > 0) {
+      applyAmount(won(c.low) + '<span class="won">원</span>', won(c.low) + "원");
+      stickyPriceEl.textContent = won(c.low) + '원';
+    } else {
+      amountBoxEl.innerHTML = '0<span class="won">원</span>';
+      stickyPriceEl.textContent = '-';
+    }
+    resultMetaEl.textContent = (c.units > 0 ? '총 ' + c.units + '대' : '기종을 선택해 주세요') + (state.loyalty ? ' · 단골 할인' : '') + ' · ' + state.schedule;
+
+    var rows = [];
+    c.lines.forEach(function (l) {
+      rows.push(row(l.label + ' × ' + l.count + '대', won(l.unit) + '원 × ' + l.count + '대', won(l.total) + '원'));
+    });
+    if (c.lines.length === 0) {
+      rows.push(row('기종과 대수', '위에서 대수를 올려주세요', '0원'));
+    }
+    if (c.discount > 0) {
+      rows.push(row('단골 고객 할인', '1회 적용', '-' + won(c.discount) + '원', false, 'minus'));
+    }
+    rows.push(row('합계', c.units > 0 ? '현장 확인 후 확정' : '선택 없음', won(c.low) + '원', true));
+    breakdownEl.innerHTML = rows.join('');
+  }
+
+  function buildSummary() {
+    var c = calc();
+    var lines = ['[원크린 분해청소 예상 금액]'];
+    if (c.lines.length) {
+      lines.push('· 기종: ' + c.lines.map(function (l) { return l.label + ' ' + l.count + '대'; }).join(', '));
+    } else {
+      lines.push('· 기종: 없음');
+    }
+    lines.push('· 단골 할인: ' + (state.loyalty ? '적용' : '미적용'));
+    lines.push('· 희망 일정: ' + state.schedule);
+    lines.push('· 예상 금액: ' + won(c.low) + '원');
+    if (c.lines.length) {
+      lines.push('  [내역]');
+      c.lines.forEach(function (l) {
+        lines.push('  - ' + l.label + ' × ' + l.count + '대 ' + won(l.unit) + '원 = ' + won(l.total) + '원');
+      });
+      if (c.discount > 0) lines.push('  - 단골 고객 할인 -' + won(c.discount) + '원');
+    }
+    lines.push('※ 금액은 데모용 예상치이며, 실제 단가표로 교체할 수 있습니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- events ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.unit-row'), function (rowEl) {
+    var key = rowEl.dataset.unit;
+    Array.prototype.forEach.call(rowEl.querySelectorAll('.step-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var d = parseInt(btn.dataset.step, 10);
+        var next = state.counts[key] + d;
+        if (next < 0) next = 0;
+        if (next > UNIT_MAX) next = UNIT_MAX;
+        state.counts[key] = next;
+        render();
+      });
+    });
+  });
+
+  loyaltySwitch.addEventListener('click', function () {
+    state.loyalty = !state.loyalty;
+    render();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-schedule]'), function (b) {
+    b.addEventListener('click', function () { state.schedule = b.dataset.schedule; render(); });
+  });
+
+  function applyAmount(html, plainText) {
+    amountBoxEl.innerHTML = html;
+    amountBoxEl.classList.toggle('is-long', plainText.length > 14);
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('toast');
+  var toastTimer = null;
+  var backdropEl = $('sheetBackdrop');
+  var summaryTextEl = $('summaryText');
+  var openBtn = $('openSummary');
+  var copyBtn = $('copyBtn');
+  var shareBtn = $('shareBtn');
+  var closeBtn = $('closeSheet');
+  var lastFocused = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) {
+          resolve(false);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  function openSheet() {
+    lastFocused = document.activeElement;
+    summaryTextEl.textContent = buildSummary();
+    backdropEl.hidden = false;
+    requestAnimationFrame(function () { backdropEl.classList.add('is-open'); });
+    setTimeout(function () { copyBtn.focus(); }, 60);
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    backdropEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(function () { backdropEl.hidden = true; }, 200);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdropEl.addEventListener('click', function (e) {
+    if (e.target === backdropEl) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !backdropEl.hidden) closeSheet();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    copyText(buildSummary()).then(function (ok) {
+      if (ok) {
+        copyBtn.textContent = '복사됨';
+        showToast('선택 내역이 복사되었습니다.');
+        setTimeout(function () { copyBtn.textContent = '복사하기'; }, 1600);
+      } else {
+        showToast('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.');
+      }
+    });
+  });
+
+  shareBtn.addEventListener('click', function () {
+    var text = buildSummary();
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: text }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(text).then(function (ok) {
+          showToast(ok ? '공유 대신 복사되었습니다.' : '공유를 사용할 수 없습니다.');
+        });
+      });
+    } else {
+      copyText(text).then(function (ok) {
+        showToast(ok ? '공유가 지원되지 않아 복사했습니다.' : '공유를 사용할 수 없습니다.');
+      });
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

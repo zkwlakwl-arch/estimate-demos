@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>견적 계산기 데모</title>
+<title>견적 계산기 데모 · 1~10호</title>
 <style>
   *{box-sizing:border-box;}
   body{
@@ -13,7 +13,9 @@
   }
   main{width:100%; max-width:430px; padding:56px 20px 40px;}
   h1{font-size:28px; line-height:1.2; margin:0 0 8px; font-weight:700; letter-spacing:-.04em;}
-  .lead{color:#6E6E73; font-size:15px; line-height:1.55; margin:0 0 24px;}
+  .lead{color:#6E6E73; font-size:15px; line-height:1.55; margin:0 0 24px; word-break:keep-all;}
+  .group-label{margin:24px 4px 8px; font-size:12px; font-weight:600; color:#86868B; letter-spacing:.02em;}
+  .group-label:first-of-type{margin-top:0;}
   .list{background:#FFFFFF; border:1px solid #E5E5EA; border-radius:18px; overflow:hidden;}
   .list a{
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -23,35 +25,81 @@
   .list a:first-child{border-top:none;}
   .list a:hover{background:#F5F5F7;}
   .list a:focus-visible{outline:2px solid #0071E3; outline-offset:-2px;}
+  .idx{flex:0 0 18px; align-self:flex-start; margin-top:2px; font-size:13px; font-weight:600; color:#C7C7CC; font-variant-numeric:tabular-nums;}
   .list .txt{flex:1; min-width:0;}
   .list .name{display:block; font-size:16px; font-weight:600; letter-spacing:-.02em;}
   .list .desc{display:block; margin-top:2px; color:#6E6E73; font-size:13px; font-weight:400; line-height:1.45; word-break:keep-all;}
   .list .chev{flex:0 0 auto; color:#C7C7CC; font-size:20px; line-height:1; font-weight:400;}
-  .foot{margin:20px 4px 0; color:#86868B; font-size:12px; line-height:1.6;}
+  .foot{margin:20px 4px 0; color:#86868B; font-size:12px; line-height:1.6; word-break:keep-all;}
 </style>
 </head>
 <body>
 <main>
   <h1>견적 계산기 데모</h1>
-  <p class="lead">업체별 모바일 견적 계산기 데모 페이지 모음입니다.</p>
-  <nav class="list" aria-label="데모 목록">
+  <p class="lead">업체별 모바일 견적 계산기 데모 페이지 모음입니다. 1~10호 전체 10곳.</p>
+
+  <p class="group-label">입주청소 · 에어컨청소 (대구)</p>
+  <nav class="list" aria-label="1~4호 데모">
     <a href="./haruoneone/">
+      <span class="idx">1</span>
       <span class="txt"><span class="name">하루한집 · 입주청소</span><span class="desc">대구 입주청소 · 평수와 옵션으로 예상 견적 확인</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a>
     <a href="./ilbeonji/">
+      <span class="idx">2</span>
       <span class="txt"><span class="name">일번지홈케어 · 에어컨·세탁기 분해청소</span><span class="desc">대구 전역 · 기종별 대수와 겨울 특가로 예상 금액 확인</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a>
     <a href="./0pro/">
+      <span class="idx">3</span>
       <span class="txt"><span class="name">영프로홈케어 · 에어컨·세탁기·건조기</span><span class="desc">대구 달서·달성·경산 · 기종·대수·방문 지역으로 예상 견적 확인</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a>
     <a href="./julcare/">
+      <span class="idx">4</span>
       <span class="txt"><span class="name">줄케어 · 줄눈·실리콘</span><span class="desc">대구 달서구 · 패키지·시공 구역·재료로 예상 견적 범위 확인</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a>
   </nav>
+
+  <p class="group-label">줄눈 · 욕실 리모델링 (부산 · 포항 · 진주 · 의정부)</p>
+  <nav class="list" aria-label="5~8호 데모">
+    <a href="./signature/">
+      <span class="idx">5</span>
+      <span class="txt"><span class="name">시그니처줄눈 · 줄눈·탄성코트</span><span class="desc">부산·대구·영남권 · 기본·필수·고급 패키지와 캐라폭시로 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./onebath/">
+      <span class="idx">6</span>
+      <span class="txt"><span class="name">원바스욕실리모델링 · 욕실 리모델링</span><span class="desc">경북 포항 · 실속·일반·고급·최고급 등급과 옵션으로 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./bathjinju/">
+      <span class="idx">7</span>
+      <span class="txt"><span class="name">욕실플러스 · 욕실 전체·부분</span><span class="desc">경남 진주·사천 · 전체·부분 시공 범위와 옵션으로 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./linestudio/">
+      <span class="idx">8</span>
+      <span class="txt"><span class="name">라인스튜디오 줄눈 · 줄눈 시공</span><span class="desc">경기 의정부 · 시공 구역과 재료를 지정해 예상 견적 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <p class="group-label">에어컨 · 가전 분해청소 (서울 · 평택)</p>
+  <nav class="list" aria-label="9~10호 데모">
+    <a href="./oneshot/">
+      <span class="idx">9</span>
+      <span class="txt"><span class="name">원샷클린 · 에어컨 분해청소</span><span class="desc">서울 마포·수도권 · 기종별 대수와 일정으로 예상 금액 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a href="./wonclean/">
+      <span class="idx">10</span>
+      <span class="txt"><span class="name">원크린 에어컨청소 · 에어컨·가전</span><span class="desc">경기 평택 · 기종별 분해청소와 단골 할인으로 예상 금액 확인</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
   <p class="foot">각 페이지의 금액은 업체 공개 단가 또는 데모용 예상치 기준입니다.</p>
 </main>
 </body>
