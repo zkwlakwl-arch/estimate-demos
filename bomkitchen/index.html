@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>BOM KITCHEN 봄키친 · 대구 단체·행사 도시락 맞춤 견적</title>
+<meta name="description" content="대구 수성구 봄키친. 하객·혼주 도시락, 세미나·회의 도시락, 논문심사 다과, 기업 행사 간식박스까지 100% 예약제 수제 도시락. 구성을 고르시면 예상 견적을 바로 확인할 수 있습니다.">
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --surface:#FFFFFF;
+    --ink:#1D1D1F;
+    --muted:#6E6E73;
+    --subtle:#86868B;
+    --line:#E5E5EA;
+    --divider:#F0F0F2;
+    --accent:#0071E3;
+    --accent-dark:#0062C4;
+    --accent-soft:#EAF3FE;
+    --warn:#B25000;
+    --warn-bg:#FFF4E5;
+    --fill:#F5F5F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR","Liberation Sans",Arial,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit; color:inherit; letter-spacing:inherit;}
+  a{color:inherit;}
+  .page{min-height:100vh; display:flex; justify-content:center; padding:0;}
+  .app{
+    width:100%;
+    max-width:430px;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  @media (min-width:560px){
+    .page{padding:32px 16px 0;}
+    .app{
+      min-height:calc(100vh - 32px);
+      border:1px solid var(--line);
+      border-bottom:none;
+      border-radius:32px 32px 0 0;
+      overflow:clip;
+      box-shadow:0 24px 60px rgba(0,0,0,.06);
+    }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:24px 24px 0;
+  }
+  .brand-wrap{display:flex; flex-direction:column; line-height:1.2;}
+  .brand-name{font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink);}
+  .brand-en{font-size:10.5px; font-weight:600; letter-spacing:.08em; color:var(--subtle); margin-top:3px;}
+  .topbar-tag{
+    flex:0 0 auto; font-size:11px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- quick nav ---------- */
+  .quicknav{
+    display:flex; gap:8px; padding:16px 24px 0; overflow-x:auto; scrollbar-width:none;
+  }
+  .quicknav::-webkit-scrollbar{display:none;}
+  .quicknav a{
+    flex:0 0 auto; text-decoration:none; font-size:12.5px; font-weight:600; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 13px;
+    white-space:nowrap;
+  }
+  .quicknav a:first-child{color:var(--accent); border-color:#CFE4FA; background:var(--accent-soft);}
+
+  main{padding:0 16px 24px; flex:1;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 8px 22px;}
+  .hero-eyebrow{
+    display:inline-block; margin:0 0 12px; font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:5px 10px; letter-spacing:-.005em;
+  }
+  .hero h1{
+    margin:0; font-size:29px; line-height:1.28; font-weight:700;
+    letter-spacing:-.045em; word-break:keep-all; color:var(--ink);
+  }
+  .hero-sub{
+    margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.6;
+    word-break:keep-all; letter-spacing:-.01em;
+  }
+  .hero-meta{
+    margin:14px 0 0; font-size:12.5px; color:var(--subtle); line-height:1.6; word-break:keep-all;
+  }
+  .hero-actions{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap;}
+  .hero-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    text-decoration:none; border-radius:999px; padding:11px 17px; font-size:13.5px; font-weight:600;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  }
+  .hero-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .hero-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .badge-row{display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 22px;}
+  .badge{
+    font-size:11.5px; font-weight:600; color:var(--muted); background:var(--surface);
+    border:1px solid var(--line); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- cards / sections ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .section-card h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .section-card > p.lead{margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.65; word-break:keep-all;}
+
+  .strength-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; margin-top:18px;}
+  .strength{padding-top:14px; border-top:1px solid var(--divider);}
+  .strength .no{
+    display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; margin-bottom:7px;
+  }
+  .strength strong{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.02em; line-height:1.4; word-break:keep-all;}
+  .strength span{display:block; font-size:12px; color:var(--muted); line-height:1.55; margin-top:4px; word-break:keep-all;}
+  .case-line{margin-top:16px; padding-top:14px; border-top:1px solid var(--divider);}
+  .case-line h3{margin:0 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .case-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .case-chips span{
+    font-size:11.5px; color:var(--muted); background:var(--fill); border-radius:8px; padding:5px 9px;
+    line-height:1.35; word-break:keep-all;
+  }
+
+  .quote-intro{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:26px 8px 12px;}
+  .quote-intro h2{margin:0; font-size:22px; font-weight:700; letter-spacing:-.035em;}
+  .quote-intro span{font-size:11.5px; color:var(--subtle); white-space:nowrap;}
+
+  .step-head{display:flex; align-items:baseline; gap:8px; margin-bottom:14px;}
+  .step-no{font-size:13px; font-weight:600; color:var(--subtle); font-variant-numeric:tabular-nums;}
+  .step-head h2{margin:0; font-size:17px; font-weight:600; letter-spacing:-.025em;}
+  .step-hint{margin-left:auto; font-size:12px; color:var(--subtle); font-weight:400; text-align:right;}
+
+  .group-label{margin:14px 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .group-label:first-of-type{margin-top:0;}
+
+  /* menu cards */
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .menu-opt{
+    text-align:left; background:var(--fill); border:1.5px solid transparent;
+    border-radius:14px; padding:13px 13px 12px; cursor:pointer; position:relative;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+    display:flex; flex-direction:column; min-height:112px;
+  }
+  .menu-opt:hover{border-color:#D2D2D7;}
+  .menu-opt:active{transform:scale(.985);}
+  .menu-opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .menu-opt .m-name{display:block; font-size:14px; font-weight:600; letter-spacing:-.025em; color:var(--ink); line-height:1.35; word-break:keep-all;}
+  .menu-opt .m-desc{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45; word-break:keep-all; flex:1;}
+  .menu-opt .m-foot{display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:9px;}
+  .menu-opt .m-price{font-size:14.5px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .menu-opt .m-lead{font-size:10.5px; font-weight:500; color:var(--subtle); white-space:nowrap;}
+  .menu-opt.is-active{background:var(--accent); border-color:var(--accent);}
+  .menu-opt.is-active .m-name,.menu-opt.is-active .m-price{color:#fff;}
+  .menu-opt.is-active .m-desc,.menu-opt.is-active .m-lead{color:rgba(255,255,255,.8);}
+
+  /* quantity stepper */
+  .qty-display{display:flex; align-items:baseline; gap:4px; margin:0 0 2px;}
+  #qtyValue{font-size:42px; font-weight:700; letter-spacing:-.04em; line-height:1.05; font-variant-numeric:tabular-nums;}
+  .qty-display .unit{font-size:17px; font-weight:500; margin-right:6px;}
+  .qty-display .people{font-size:12.5px; color:var(--subtle);}
+  .qty-controls{display:flex; align-items:center; gap:12px; margin:10px 0 12px;}
+  .qty-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:22px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .qty-btn:hover{background:#E8E8ED;}
+  .qty-btn:active{transform:scale(.94);}
+  .qty-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .qty-btn:disabled{opacity:.32; cursor:default; transform:none;}
+  .qty-controls .qty-note{font-size:12px; color:var(--muted); line-height:1.45; word-break:keep-all;}
+  .presets{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;}
+  .preset{
+    border:1px solid var(--line); background:var(--fill); border-radius:10px;
+    padding:9px 0; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, color .15s ease; font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{border-color:#D2D2D7;}
+  .preset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset.is-active{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+  /* checkbox list */
+  .option-list{display:flex; flex-direction:column;}
+  .opt{display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line); cursor:pointer; position:relative;}
+  .opt:first-child{border-top:none; padding-top:2px;}
+  .opt:last-child{padding-bottom:2px;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt-box{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid #C7C7CC; background:#fff; position:relative;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent);}
+  .opt input:checked + .opt-box::after{
+    content:""; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.3l2.7 2.7 5.7-6' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .opt input:focus-visible + .opt-box{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt-text{flex:1; min-width:0;}
+  .opt-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; color:var(--ink); line-height:1.4;}
+  .opt-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; word-break:keep-all;}
+  .opt-price{font-size:13px; font-weight:500; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+
+  /* extra menu rows with stepper */
+  .unit-row{display:flex; align-items:center; gap:10px; padding:13px 0; border-top:1px solid var(--line);}
+  .unit-row:first-child{border-top:none; padding-top:2px;}
+  .unit-row:last-child{padding-bottom:2px;}
+  .unit-text{flex:1; min-width:0;}
+  .unit-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; line-height:1.4;}
+  .unit-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .unit-row.is-on .unit-name{font-weight:600;}
+  .unit-row.is-on .unit-desc{color:var(--accent);}
+  .stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto;}
+  .step-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:18px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .step-btn:hover{background:#E8E8ED;}
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .step-btn:disabled{opacity:.35; cursor:default; transform:none;}
+  .step-count{width:28px; text-align:center; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums;}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1.5px solid transparent; background:var(--fill); border-radius:999px;
+    padding:9px 14px; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{border-color:#D2D2D7;}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .chip.is-active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .chip small{font-size:11px; font-weight:400; opacity:.75; margin-left:2px;}
+
+  .fineprint{margin:12px 0 0; font-size:12px; color:var(--subtle); line-height:1.55; word-break:keep-all;}
+  .warn{
+    margin:12px 0 0; padding:11px 13px; border-radius:12px; background:var(--warn-bg); color:var(--warn);
+    font-size:12.5px; font-weight:500; line-height:1.5; word-break:keep-all;
+  }
+  .warn[hidden]{display:none;}
+
+  /* ---------- result ---------- */
+  .result{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    scroll-margin-top:16px;
+  }
+  .eyebrow{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .result-amount{
+    margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px;
+    font-size:38px; font-weight:700; letter-spacing:-.045em; line-height:1.15;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .result-amount .won{font-size:19px; font-weight:500; color:var(--muted); margin-left:2px;}
+  .result-meta{margin:8px 0 0; font-size:13px; color:var(--muted); font-weight:400; word-break:keep-all;}
+
+  .breakdown{margin-top:20px; padding-top:2px; border-top:1px solid var(--line);}
+  .bd-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; font-size:14px;}
+  .bd-row + .bd-row{border-top:1px solid var(--divider);}
+  .bd-label{color:var(--ink); line-height:1.45;}
+  .bd-label small{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+  .bd-value{font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .bd-value.free{color:var(--accent);}
+  .bd-row.total{border-top:1px solid var(--line); margin-top:2px; padding-top:14px;}
+  .bd-row.total .bd-label{font-weight:600;}
+  .bd-row.total .bd-value{font-size:15px; font-weight:600;}
+
+  .included{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .included h3{margin:0 0 10px; font-size:12px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .included ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;}
+  .included li{position:relative; padding-left:14px; font-size:12.5px; line-height:1.45; color:var(--muted); word-break:keep-all;}
+  .included li::before{content:"·"; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700;}
+  .result .fineprint{border-top:1px solid var(--line); padding-top:14px; margin-top:16px; color:var(--subtle);}
+
+  /* ---------- FAQ ---------- */
+  .faq-card{padding:8px 20px 8px;}
+  .faq-card > h2{padding:14px 0 6px; margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .faq-card > p.lead{margin:0 0 6px; font-size:13px; color:var(--muted); line-height:1.6; word-break:keep-all;}
+  .faq{border-top:1px solid var(--divider);}
+  .faq:first-of-type{border-top:none;}
+  .faq summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:15px 0; font-size:14.5px; font-weight:600; letter-spacing:-.02em; line-height:1.45; word-break:keep-all;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .q{flex:0 0 auto; font-size:13px; font-weight:700; color:var(--accent); line-height:1.55;}
+  .faq summary .plus{
+    margin-left:auto; flex:0 0 auto; width:18px; height:18px; position:relative; margin-top:3px;
+  }
+  .faq summary .plus::before,.faq summary .plus::after{
+    content:""; position:absolute; background:#C7C7CC; border-radius:2px; transition:transform .18s ease, background .18s ease;
+  }
+  .faq summary .plus::before{left:0; top:8px; width:18px; height:2px;}
+  .faq summary .plus::after{left:8px; top:0; width:2px; height:18px;}
+  .faq[open] summary .plus::after{transform:rotate(90deg); opacity:0;}
+  .faq[open] summary .plus::before{background:var(--accent);}
+  .faq summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px;}
+  .faq .a{margin:-4px 0 0; padding:0 26px 16px 22px; font-size:13.5px; color:var(--muted); line-height:1.7; word-break:keep-all;}
+
+  /* ---------- footer ---------- */
+  .footer{padding:8px 24px 28px; text-align:center; font-size:12px; color:var(--subtle); line-height:1.75; word-break:keep-all;}
+  .footer strong{color:var(--muted); font-weight:600;}
+  .footer .foot-brand{display:block; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:4px;}
+  .footer .foot-links{margin-top:8px; color:var(--muted);}
+  .footer .foot-note{margin-top:10px; font-size:11px; color:var(--subtle);}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-bar{
+    position:sticky; bottom:0; z-index:30;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.88);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  @media (min-width:560px){.sticky-bar{border-radius:0 0 32px 32px;}}
+  .sticky-price{flex:1; min-width:0; line-height:1.25;}
+  .sticky-price span{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sticky-price strong{display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .cta{
+    flex:0 0 auto; border:none; cursor:pointer; background:var(--accent); color:#fff;
+    border-radius:999px; padding:12px 18px; min-height:46px; font-size:14px; font-weight:600;
+    letter-spacing:-.01em; white-space:nowrap; transition:background .15s ease, transform .1s ease;
+  }
+  .cta:hover{background:var(--accent-dark);}
+  .cta:active{transform:scale(.98);}
+  .cta:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px;}
+
+  /* ---------- summary sheet ---------- */
+  .sheet-backdrop{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.36); display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .2s ease;}
+  .sheet-backdrop[hidden]{display:none;}
+  .sheet-backdrop.is-open{opacity:1;}
+  .sheet{
+    width:100%; max-width:430px; background:#fff; border-radius:24px 24px 0 0;
+    padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.16);
+    transform:translateY(18px); transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .sheet-backdrop.is-open .sheet{transform:translateY(0);}
+  .sheet-grip{width:36px; height:4px; border-radius:999px; background:#D2D2D7; margin:2px auto 16px;}
+  .sheet h2{margin:0; font-size:20px; font-weight:700; letter-spacing:-.03em;}
+  .sheet-sub{margin:6px 0 14px; font-size:13px; color:var(--muted); line-height:1.5; word-break:keep-all;}
+  #summaryText{
+    margin:0; padding:14px 16px; background:var(--bg); border:none; border-radius:14px;
+    font-family:inherit; font-size:13px; line-height:1.66; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; max-height:40vh; overflow-y:auto;
+  }
+  .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .btn{border-radius:999px; padding:14px 10px; font-size:15px; font-weight:600; cursor:pointer; transition:background .15s ease; border:none;}
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .btn.ghost{background:var(--bg); color:var(--ink);}
+  .btn.ghost:hover{background:#E8E8ED;}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sheet-close{display:block; width:100%; margin-top:6px; padding:12px 0; background:none; border:none; font-size:15px; font-weight:500; color:var(--accent); cursor:pointer;}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:104px; transform:translate(-50%, 8px); z-index:80; pointer-events:none;
+    background:rgba(29,29,31,.92); color:#fff; font-size:13px; font-weight:500; padding:10px 18px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.16); opacity:0; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 48px); text-align:center;
+  }
+  .toast.is-show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:360px){
+    .hero h1{font-size:26px;}
+    .result-amount{font-size:32px;}
+    .cta{padding:12px 14px; font-size:13px;}
+    .sticky-price strong{font-size:17px;}
+    .included ul{grid-template-columns:1fr;}
+    .strength-grid{grid-template-columns:1fr;}
+    .menu-opt{min-height:104px; padding:12px 11px 11px;}
+    .menu-opt .m-name{font-size:13.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand-wrap">
+        <strong class="brand-name">봄키친</strong>
+        <span class="brand-en">BOM KITCHEN · DAEGU</span>
+      </div>
+      <span class="topbar-tag">100% 예약제</span>
+    </header>
+
+    <nav class="quicknav" aria-label="페이지 바로가기">
+      <a href="#about">봄키친 소개</a>
+      <a href="#quote">메뉴·견적 계산</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">주문·상담</a>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="hero-eyebrow">대구 수성구 · 행사 전문 수제 도시락</p>
+        <h1>행사에 맞는 도시락을<br>골라서 견적을 확인하세요.</h1>
+        <p class="hero-sub">하객·혼주 도시락, 교수님 세미나·회의 도시락, 논문심사 다과, 기업 행사 간식박스까지. 메뉴와 수량을 고르시면 예상 금액을 바로 계산해 드립니다.</p>
+        <p class="hero-meta">대구 전 지역 배달 · 매장 픽업 가능 · 리본·스티커·보자기 포장 상담</p>
+        <div class="hero-actions">
+          <a class="hero-btn primary" href="#quote">메뉴 고르고 계산하기</a>
+          <a class="hero-btn" href="#faq">예약 안내 보기</a>
+        </div>
+      </section>
+
+      <div class="badge-row" aria-label="봄키친 특징">
+        <span class="badge">Hand made 수제</span>
+        <span class="badge">100% 예약제</span>
+        <span class="badge">행사 맞춤 구성</span>
+        <span class="badge">대구 전 지역 배달</span>
+      </div>
+
+      <!-- About / strengths -->
+      <section class="card section-card" id="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">행사 자리의 격을 맞추는 수제 도시락</h2>
+        <p class="lead">봄키친은 대구 수성구 매호동에서 하객·혼주 도시락, 세미나·회의 도시락, 논문심사 다과도시락, 기업 행사 간식박스를 100% 예약제로 준비합니다. 인원과 예산, 행사 성격에 맞춰 메뉴 구성을 상담으로 맞춰 드립니다.</p>
+
+        <div class="strength-grid">
+          <div class="strength">
+            <span class="no">01</span>
+            <strong>Hand made · 100% 예약제</strong>
+            <span>주문 확인 후 재료 준비부터 조리·포장까지 그날을 위해 손수 준비합니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">02</span>
+            <strong>행사에 맞춘 맞춤 구성</strong>
+            <span>인원과 예산, 드시는 분들에 맞춰 메뉴와 금액을 상담으로 조율합니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">03</span>
+            <strong>리본·보자기·감사 스티커</strong>
+            <span>행사 메시지와 분위기에 맞춘 스티커와 포장을 함께 준비합니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">04</span>
+            <strong>대구 전 지역 배달</strong>
+            <span>매장 픽업과 대구 지역 배달 모두 가능하며, 현장 세팅 사례도 있습니다.</span>
+          </div>
+        </div>
+
+        <div class="case-line">
+          <h3>이런 행사에 함께해 왔습니다</h3>
+          <div class="case-chips">
+            <span>교수님 세미나·회의 도시락</span>
+            <span>논문심사 고급 다과도시락</span>
+            <span>결혼식 하객·혼주 도시락</span>
+            <span>기업 행사 간식·다과박스</span>
+            <span>복지관·단체 행사 도시락</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote calculator -->
+      <div class="quote-intro" id="quote">
+        <h2>메뉴·견적 계산</h2>
+        <span>데모용 예상 견적</span>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <!-- 01 메뉴 구성 -->
+        <section class="card step" aria-labelledby="menuTitle">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2 id="menuTitle">도시락·박스 구성</h2>
+            <span class="step-hint">1가지 선택</span>
+          </div>
+
+          <p class="group-label">식사 도시락</p>
+          <div class="menu-grid" role="radiogroup" aria-labelledby="menuTitle">
+            <button type="button" class="menu-opt" data-menu="sand" role="radio" aria-checked="false">
+              <span class="m-name">수제 샌드위치</span>
+              <span class="m-desc">BLT·치킨 크랜베리 수제 샌드위치</span>
+              <span class="m-foot"><span class="m-price">6,500원</span><span class="m-lead">3일 전</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-menu="guest" role="radio" aria-checked="false">
+              <span class="m-name">하객·혼주 도시락</span>
+              <span class="m-desc">결혼식 하객·혼주용 맞춤 구성</span>
+              <span class="m-foot"><span class="m-price">20,000원</span><span class="m-lead">예약 상담</span></span>
+            </button>
+            <button type="button" class="menu-opt is-active" data-menu="group" role="radio" aria-checked="true">
+              <span class="m-name">단체 수제도시락</span>
+              <span class="m-desc">행사·단체 맞춤 수제 도시락</span>
+              <span class="m-foot"><span class="m-price">30,000원</span><span class="m-lead">5일 전</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-menu="seminar" role="radio" aria-checked="false">
+              <span class="m-name">세미나·회의도시락</span>
+              <span class="m-desc">7칸 구성의 세미나·회의 전용</span>
+              <span class="m-foot"><span class="m-price">40,000원</span><span class="m-lead">예약 상담</span></span>
+            </button>
+          </div>
+
+          <p class="group-label">다과·케이터링 박스</p>
+          <div class="menu-grid" role="radiogroup" aria-label="다과·케이터링 박스 구성">
+            <button type="button" class="menu-opt" data-menu="snack" role="radio" aria-checked="false">
+              <span class="m-name">다과도시락</span>
+              <span class="m-desc">수제 샌드위치·디저트 맞춤 구성</span>
+              <span class="m-foot"><span class="m-price">10,000원</span><span class="m-lead">3일 전</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-menu="fruit" role="radio" aria-checked="false">
+              <span class="m-name">과일도시락</span>
+              <span class="m-desc">제철 과일 중심의 맞춤 구성</span>
+              <span class="m-foot"><span class="m-price">10,000원</span><span class="m-lead">5일 전</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-menu="deluxe" role="radio" aria-checked="false">
+              <span class="m-name">고급 다과도시락</span>
+              <span class="m-desc">보자기 포장·프리미엄 다과 구성</span>
+              <span class="m-foot"><span class="m-price">45,000원</span><span class="m-lead">5일 전</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-menu="box" role="radio" aria-checked="false">
+              <span class="m-name">박스케이터링</span>
+              <span class="m-desc">행사용 맞춤 고급 다과·케이터링 박스</span>
+              <span class="m-foot"><span class="m-price">30,000원</span><span class="m-lead">5일 전</span></span>
+            </button>
+          </div>
+          <p class="fineprint">메뉴와 금액은 봄키친이 공개한 메뉴 안내(다이닝코드·블로그) 기준입니다. 행사 구성에 따라 금액이 조정될 수 있습니다.</p>
+        </section>
+
+        <!-- 02 수량 -->
+        <section class="card step" aria-labelledby="qtyTitle">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2 id="qtyTitle">수량 · 인원</h2>
+            <span class="step-hint">1~200박스</span>
+          </div>
+          <div class="qty-display">
+            <span id="qtyValue">10</span><span class="unit">박스</span>
+            <span class="people" id="peopleValue">10인분 기준</span>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="수량 1 줄이기">−</button>
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="수량 1 늘리기">+</button>
+            <span class="qty-note">박스 1개가 1인분 기준입니다.<br>수량에 따라 옵션 금액도 함께 계산됩니다.</span>
+          </div>
+          <div class="presets" role="group" aria-label="수량 빠른 선택">
+            <button type="button" class="preset" data-qty="10">10박스</button>
+            <button type="button" class="preset" data-qty="20">20박스</button>
+            <button type="button" class="preset" data-qty="30">30박스</button>
+            <button type="button" class="preset" data-qty="50">50박스</button>
+            <button type="button" class="preset" data-qty="100">100박스</button>
+          </div>
+        </section>
+
+        <!-- 03 추가 옵션 -->
+        <section class="card step" aria-labelledby="optionsTitle">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <h2 id="optionsTitle">추가 옵션</h2>
+            <span class="step-hint">여러 개 선택 가능</span>
+          </div>
+
+          <p class="group-label">포장 · 발행 옵션</p>
+          <div class="option-list">
+            <label class="opt">
+              <input type="checkbox" data-opt="individual">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">개별 포장</span><span class="opt-desc">박스마다 개별 포장 · 데모 예상치</span></span>
+              <span class="opt-price" id="priceIndividual">+500원/박스</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="sticker">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">맞춤 문구 스티커</span><span class="opt-desc">행사·감사 문구 제작 · 데모 예상치</span></span>
+              <span class="opt-price" id="priceSticker">+500원/박스</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="ribbon">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">리본 포장</span><span class="opt-desc">박스 리본 마감 · 데모 예상치</span></span>
+              <span class="opt-price" id="priceRibbon">+500원/박스</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="tax">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">세금계산서 발행 요청</span><span class="opt-desc">주문서에 요청 사항으로 전달</span></span>
+              <span class="opt-price" style="color:var(--accent)">무료</span>
+            </label>
+          </div>
+
+          <p class="group-label">추가 메뉴</p>
+          <div class="unit-list">
+            <div class="unit-row" id="extraAdeRow">
+              <div class="unit-text">
+                <span class="unit-name">수제청 에이드</span>
+                <span class="unit-desc">자몽·키위·딸기 수제청 · 6,000원/병</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-extra-minus="ade" aria-label="수제청 에이드 줄이기">−</button>
+                <span class="step-count" id="adeCount">0</span>
+                <button type="button" class="step-btn" data-extra-plus="ade" aria-label="수제청 에이드 늘리기">+</button>
+              </div>
+            </div>
+            <div class="unit-row" id="extraFruitRow">
+              <div class="unit-text">
+                <span class="unit-name">컵과일</span>
+                <span class="unit-desc">제철 과일 컵 · 5,000원/컵</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-extra-minus="cupfruit" aria-label="컵과일 줄이기">−</button>
+                <span class="step-count" id="cupfruitCount">0</span>
+                <button type="button" class="step-btn" data-extra-plus="cupfruit" aria-label="컵과일 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">개별 포장·맞춤 문구 스티커·리본 포장 금액은 공개된 단가가 아니라 계산 예시를 위한 <strong>데모용 예상치</strong>입니다. 수제청 에이드와 컵과일은 봄키친이 공개한 가격 기준입니다.</p>
+        </section>
+
+        <!-- 04 수령 방법 · 희망일 -->
+        <section class="card step" aria-labelledby="pickupTitle">
+          <div class="step-head">
+            <span class="step-no">04</span>
+            <h2 id="pickupTitle">수령 방법 · 희망일</h2>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="수령 방법">
+            <button type="button" class="chip is-active" data-delivery="pickup" role="radio" aria-checked="true">매장 픽업</button>
+            <button type="button" class="chip" data-delivery="delivery" role="radio" aria-checked="false">대구 전 지역 배달 <small>+30,000원</small></button>
+          </div>
+          <p class="fineprint">매장은 대구 수성구 달구벌대로627길 22-21(매호동)에 있습니다. 배달비 30,000원은 공개된 배송비 기준입니다.</p>
+
+          <p class="group-label" style="margin-top:18px;">희망 이용일</p>
+          <div class="chips" role="radiogroup" aria-label="희망 이용일">
+            <button type="button" class="chip" data-date="3" role="radio" aria-checked="false">3일 뒤</button>
+            <button type="button" class="chip is-active" data-date="5" role="radio" aria-checked="true">5일 뒤</button>
+            <button type="button" class="chip" data-date="7" role="radio" aria-checked="false">7일 뒤</button>
+            <button type="button" class="chip" data-date="14" role="radio" aria-checked="false">2주 뒤</button>
+            <button type="button" class="chip" data-date="0" role="radio" aria-checked="false">날짜 협의</button>
+          </div>
+          <p class="warn" id="leadWarn" hidden></p>
+        </section>
+      </form>
+
+      <!-- 결과 -->
+      <section class="result card" id="result" aria-live="polite" aria-labelledby="resultTitle">
+        <p class="eyebrow" id="resultTitle">예상 견적 · 데모</p>
+        <p class="result-amount"><span id="priceTotal">300,000</span><span class="won">원</span></p>
+        <p class="result-meta" id="resultMeta">단체 수제도시락 10박스 · 매장 픽업 · 5일 뒤</p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="included">
+          <h3>예약 전 확인</h3>
+          <ul id="includedList"></ul>
+        </div>
+
+        <p class="fineprint" id="resultNote">메뉴 금액은 봄키친이 공개한 메뉴·가격 기준입니다. 개별 포장·맞춤 스티커·리본 포장 금액은 데모용 예상치이며, 실제 견적은 행사 성격·인원·예약 가능 여부에 따라 상담 후 확정됩니다.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card faq-card" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+        <p class="lead">예약 전에 가장 많이 궁금해하시는 내용입니다.</p>
+
+        <details class="faq">
+          <summary><span class="q">Q</span><span>최소 주문 수량이 있나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">공개된 최소 수량 기준은 따로 없습니다. 행사 인원과 예산에 맞춰 수량을 정하시면 되고, 메뉴별 최소 수량과 소량 주문 가능 여부는 인스타그램 DM이나 전화로 문의해 주시면 안내드립니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>예약은 언제까지 해야 하나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">봄키친은 100% 예약제로 운영합니다. 공개된 메뉴 안내 기준으로 수제 샌드위치·다과도시락은 최소 3일 전, 단체·과일·고급 다과·박스케이터링은 최소 5일 전, 수제도시락은 최소 7일 전 예약이 필요합니다. 하객·혼주·세미나 도시락 등 일부 메뉴는 예약 일정을 상담으로 확인합니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>결제와 세금계산서는 어떻게 하나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">결제 방법과 세금계산서·현금영수증 발급은 예약 확정 시 함께 안내드립니다. 주문서에 '세금계산서 발행 요청'을 체크해 두시면 상담할 때 요청 사항이 함께 전달됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>배달과 픽업은 어떻게 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">대구 전 지역 배달이 가능하며, 공개된 배송비는 30,000원입니다. 매장(대구 수성구 매호동)으로 직접 픽업하시는 것도 가능합니다. 배달 시간과 장소는 예약 상담 시 정해 주세요.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>메뉴를 바꾸거나 맞춤 구성도 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">행사 성격과 인원, 예산에 따라 메뉴 구성과 금액을 상담으로 조율할 수 있습니다. 드시는 분들의 연령대나 원하시는 분위기, 리본·보자기·감사 스티커 요청 사항을 함께 알려주시면 맞춰 안내드립니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>어떤 행사에 많이 이용하시나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">대학·병원 교수님 세미나와 회의 도시락, 논문심사 고급 다과도시락, 결혼식 하객·혼주 도시락, 기업체 간식·다과박스, 복지관·단체 행사 도시락 등에 많이 이용하십니다.</p>
+        </details>
+        <p class="fineprint">이 페이지의 예상 금액과 일부 옵션 금액은 데모용입니다. 실제 예약 가능 여부와 최종 금액은 인스타그램 DM·전화 상담 후 확정됩니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <span class="foot-brand">BOM KITCHEN 봄키친</span>
+      대구 수성구 달구벌대로627길 22-21 1층 (매호동)<br>
+      하객·혼주 도시락 · 세미나·회의 도시락 · 논문심사 다과 · 기업 행사 간식박스<br>
+      <span class="foot-links">주문·상담: 인스타그램 DM <strong>@bom_kitchen</strong> · 전화 <strong>010-7673-5540</strong><br>블로그 <strong>blog.naver.com/jalee70</strong></span>
+      <div class="foot-note">이 페이지는 데모용으로 제작된 모바일 홈페이지입니다.</div>
+    </footer>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="sticky-price">
+        <span>예상 견적 · 데모</span>
+        <strong id="stickyPrice">300,000원</strong>
+      </div>
+      <button type="button" class="cta" id="openSummary">주문서 복사·공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- 주문서 요약 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="sheetTitle">주문서 확인</h2>
+    <p class="sheet-sub">아래 내용을 복사해서 인스타그램 DM으로 보내주세요.</p>
+    <pre id="summaryText"></pre>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+      <button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+    <button type="button" class="sheet-close" id="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MENUS = {
+    sand:    { label: '수제 샌드위치',       short: '수제 샌드위치',       price: 6500,  lead: 3,    desc: 'BLT·치킨 크랜베리 수제 샌드위치' },
+    guest:   { label: '하객·혼주 도시락',     short: '하객·혼주 도시락',     price: 20000, lead: null, desc: '결혼식 하객·혼주용 맞춤 구성' },
+    group:   { label: '단체 수제도시락',      short: '단체 수제도시락',      price: 30000, lead: 5,    desc: '행사·단체 맞춤 수제 도시락' },
+    seminar: { label: '세미나·회의도시락',    short: '세미나·회의도시락',    price: 40000, lead: null, desc: '7칸 구성의 세미나·회의 전용' },
+    snack:   { label: '다과도시락',          short: '다과도시락',          price: 10000, lead: 3,    desc: '수제 샌드위치·디저트 맞춤 구성' },
+    fruit:   { label: '과일도시락',          short: '과일도시락',          price: 10000, lead: 5,    desc: '제철 과일 중심의 맞춤 구성' },
+    deluxe:  { label: '고급 다과도시락',      short: '고급 다과도시락',      price: 45000, lead: 5,    desc: '보자기 포장·프리미엄 다과 구성' },
+    box:     { label: '박스케이터링',         short: '박스케이터링',         price: 30000, lead: 5,    desc: '행사용 맞춤 고급 다과·케이터링 박스' }
+  };
+  var BOX_OPTIONS = {
+    individual: { label: '개별 포장',          perBox: 500 },
+    sticker:    { label: '맞춤 문구 스티커',    perBox: 500 },
+    ribbon:     { label: '리본 포장',          perBox: 500 }
+  };
+  var EXTRAS = {
+    ade:      { label: '수제청 에이드', price: 6000, unit: '병' },
+    cupfruit: { label: '컵과일',        price: 5000, unit: '컵' }
+  };
+  var DELIVERY = {
+    pickup:   { label: '매장 픽업',              price: 0,     short: '매장 픽업' },
+    delivery: { label: '대구 전 지역 배달',       price: 30000, short: '대구 전 지역 배달' }
+  };
+  var DATE_LABELS = { '3': '3일 뒤', '5': '5일 뒤', '7': '7일 뒤', '14': '2주 뒤', '0': '날짜 협의' };
+  var MIN_QTY = 1, MAX_QTY = 200, MAX_EXTRA = 200;
+
+  var state = {
+    menu: 'group',
+    qty: 10,
+    boxOptions: { individual: false, sticker: false, ribbon: false, tax: false },
+    extras: { ade: 0, cupfruit: 0 },
+    delivery: 'pickup',
+    date: '5'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qtyValueEl = $('qtyValue');
+  var peopleValueEl = $('peopleValue');
+  var qtyMinusBtn = $('qtyMinus');
+  var qtyPlusBtn = $('qtyPlus');
+  var breakdownEl = $('breakdown');
+  var includedListEl = $('includedList');
+  var resultMetaEl = $('resultMeta');
+  var priceTotalEl = $('priceTotal');
+  var stickyPriceEl = $('stickyPrice');
+  var summaryTextEl = $('summaryText');
+  var toastEl = $('toast');
+  var backdropEl = $('sheetBackdrop');
+  var openBtn = $('openSummary');
+  var copyBtn = $('copyBtn');
+  var shareBtn = $('shareBtn');
+  var closeBtn = $('closeSheet');
+  var leadWarnEl = $('leadWarn');
+  var lastFocused = null;
+  var toastTimer = null;
+
+  function won(n) { return n.toLocaleString('ko-KR'); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function calc() {
+    var menu = MENUS[state.menu];
+    var menuTotal = menu.price * state.qty;
+    var boxKeys = Object.keys(BOX_OPTIONS).filter(function (k) { return state.boxOptions[k]; });
+    var boxOptTotal = boxKeys.reduce(function (s, k) { return s + BOX_OPTIONS[k].perBox * state.qty; }, 0);
+    var extraKeys = Object.keys(EXTRAS).filter(function (k) { return state.extras[k] > 0; });
+    var extraTotal = extraKeys.reduce(function (s, k) { return s + EXTRAS[k].price * state.extras[k]; }, 0);
+    var delivery = DELIVERY[state.delivery];
+    var total = menuTotal + boxOptTotal + extraTotal + delivery.price;
+    var days = Number(state.date);
+    var leadShort = (menu.lead !== null && days > 0 && days < menu.lead);
+    return {
+      menu: menu, menuTotal: menuTotal, boxKeys: boxKeys, boxOptTotal: boxOptTotal,
+      extraKeys: extraKeys, extraTotal: extraTotal, delivery: delivery,
+      total: total, days: days, leadShort: leadShort
+    };
+  }
+
+  function row(label, note, value, cls) {
+    return '<div class="bd-row' + (cls ? ' ' + cls : '') + '">' +
+      '<span class="bd-label">' + escapeHtml(label) +
+      (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value' + (cls === 'total' ? '' : '') + '">' + escapeHtml(value) + '</span></div>';
+  }
+
+  function render() {
+    var c = calc();
+
+    // menu active state
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+      var on = b.dataset.menu === state.menu;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    // qty display
+    qtyValueEl.textContent = state.qty;
+    peopleValueEl.textContent = state.qty + '인분 기준';
+    qtyMinusBtn.disabled = state.qty <= MIN_QTY;
+    qtyPlusBtn.disabled = state.qty >= MAX_QTY;
+    Array.prototype.forEach.call(document.querySelectorAll('.preset'), function (b) {
+      b.classList.toggle('is-active', Number(b.dataset.qty) === state.qty);
+    });
+
+    // box option prices (per box, static) and extras
+    Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+      input.checked = !!state.boxOptions[input.dataset.opt];
+    });
+    Object.keys(EXTRAS).forEach(function (k) {
+      var countEl = $(k + 'Count');
+      if (countEl) countEl.textContent = state.extras[k];
+      var rowEl = $(k === 'ade' ? 'extraAdeRow' : 'extraFruitRow');
+      if (rowEl) rowEl.classList.toggle('is-on', state.extras[k] > 0);
+      var minus = document.querySelector('[data-extra-minus="' + k + '"]');
+      var plus = document.querySelector('[data-extra-plus="' + k + '"]');
+      if (minus) minus.disabled = state.extras[k] <= 0;
+      if (plus) plus.disabled = state.extras[k] >= MAX_EXTRA;
+    });
+
+    // delivery / date chips
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-delivery]'), function (b) {
+      var on = b.dataset.delivery === state.delivery;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+      var on = b.dataset.date === state.date;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    // lead time warning
+    if (c.leadShort) {
+      leadWarnEl.hidden = false;
+      leadWarnEl.textContent = '‘' + c.menu.label + '’은(는) 최소 ' + c.menu.lead + '일 전 예약이 필요합니다. 희망일을 조금 더 여유 있게 잡아주세요.';
+    } else if (c.menu.lead === null) {
+      leadWarnEl.hidden = false;
+      leadWarnEl.textContent = '‘' + c.menu.label + '’은(는) 예약 일정을 상담으로 확인합니다. 희망일을 주문서에 남겨주시면 가능 여부를 안내드립니다.';
+    } else {
+      leadWarnEl.hidden = true;
+    }
+
+    // amount + meta
+    priceTotalEl.textContent = won(c.total);
+    stickyPriceEl.textContent = won(c.total) + '원';
+    resultMetaEl.textContent = c.menu.label + ' ' + state.qty + '박스 · ' + c.delivery.short + ' · ' + DATE_LABELS[state.date];
+
+    // breakdown
+    var rows = [];
+    rows.push(row(c.menu.label + ' · ' + won(c.menu.price) + '원 × ' + state.qty + '박스', c.menu.desc, won(c.menuTotal) + '원'));
+    c.boxKeys.forEach(function (k) {
+      rows.push(row(BOX_OPTIONS[k].label + ' · ' + won(BOX_OPTIONS[k].perBox) + '원 × ' + state.qty + '박스', '데모 예상치', '+' + won(BOX_OPTIONS[k].perBox * state.qty) + '원'));
+    });
+    if (state.boxOptions.tax) {
+      rows.push(row('세금계산서 발행 요청', '주문서에 요청 사항으로 전달', '요청'));
+    }
+    c.extraKeys.forEach(function (k) {
+      rows.push(row(EXTRAS[k].label + ' · ' + won(EXTRAS[k].price) + '원 × ' + state.extras[k] + EXTRAS[k].unit, '추가 메뉴', '+' + won(EXTRAS[k].price * state.extras[k]) + '원'));
+    });
+    if (c.delivery.price > 0) {
+      rows.push(row('배달 · ' + c.delivery.label, '공개 배송비 기준', '+' + won(c.delivery.price) + '원'));
+    } else {
+      rows.push(row('매장 픽업', '대구 수성구 매호동', '0원'));
+    }
+    if (c.boxKeys.length === 0 && c.extraKeys.length === 0 && !state.boxOptions.tax && c.delivery.price === 0) {
+      rows.push(row('추가 옵션', '선택 없음', '0원'));
+    }
+    rows.push(row('합계', '예상 견적 · 데모', won(c.total) + '원', 'total'));
+    breakdownEl.innerHTML = rows.join('');
+
+    // included / notes
+    var inc = [];
+    inc.push(c.menu.lead !== null ? '예약 기준: 최소 ' + c.menu.lead + '일 전' : '예약 일정: 상담으로 확인');
+    inc.push('포장: 리본·스티커·보자기 상담 가능');
+    inc.push(c.delivery.price > 0 ? '배달: 대구 전 지역 (+' + won(c.delivery.price) + '원)' : '픽업: 대구 수성구 매호동 매장');
+    inc.push(state.boxOptions.tax ? '세금계산서: 발행 요청함' : '결제·세금계산서: 확정 시 안내');
+    inc.push('메뉴 구성: 행사·예산에 맞춰 조율');
+    inc.push('100% 예약제 · Hand made');
+    includedListEl.innerHTML = inc.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('');
+
+    // summary text
+    summaryTextEl.textContent = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    c = c || calc();
+    var optNames = [];
+    c.boxKeys.forEach(function (k) { optNames.push(BOX_OPTIONS[k].label); });
+    if (state.boxOptions.tax) optNames.push('세금계산서 발행 요청');
+    var extraNames = c.extraKeys.map(function (k) {
+      return EXTRAS[k].label + ' ' + state.extras[k] + EXTRAS[k].unit;
+    });
+    var lines = [
+      '[봄키친 단체 도시락 예상 견적]',
+      '· 구성: ' + c.menu.label + ' (' + won(c.menu.price) + '원 × ' + state.qty + '박스)',
+      '· 수량: ' + state.qty + '박스 (' + state.qty + '인분 기준)',
+      '· 추가 옵션: ' + (optNames.length ? optNames.join(', ') : '없음'),
+      '· 추가 메뉴: ' + (extraNames.length ? extraNames.join(', ') : '없음'),
+      '· 수령 방법: ' + c.delivery.label + (c.delivery.price > 0 ? ' (+' + won(c.delivery.price) + '원)' : ''),
+      '· 희망일: ' + DATE_LABELS[state.date] + (c.menu.lead !== null ? ' (최소 ' + c.menu.lead + '일 전 예약 기준)' : ' (예약 일정 상담)'),
+      '· 예상 금액: ' + won(c.total) + '원'
+    ];
+    var details = [];
+    details.push(c.menu.label + ' ' + state.qty + '박스 ' + won(c.menuTotal) + '원');
+    c.boxKeys.forEach(function (k) { details.push(BOX_OPTIONS[k].label + ' ' + won(BOX_OPTIONS[k].perBox * state.qty) + '원'); });
+    c.extraKeys.forEach(function (k) { details.push(EXTRAS[k].label + ' ' + state.extras[k] + EXTRAS[k].unit + ' ' + won(EXTRAS[k].price * state.extras[k]) + '원'); });
+    if (c.delivery.price > 0) details.push('배달비 ' + won(c.delivery.price) + '원');
+    lines.push('· 구성 내역: ' + details.join(' / '));
+    lines.push('※ 데모용 예상 견적입니다. 실제 금액과 예약 가능 여부는 상담 후 확정됩니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- events ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+    b.addEventListener('click', function () {
+      state.menu = b.dataset.menu;
+      render();
+    });
+  });
+
+  qtyMinusBtn.addEventListener('click', function () {
+    if (state.qty > MIN_QTY) { state.qty -= 1; render(); }
+  });
+  qtyPlusBtn.addEventListener('click', function () {
+    if (state.qty < MAX_QTY) { state.qty += 1; render(); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.preset'), function (b) {
+    b.addEventListener('click', function () {
+      state.qty = Math.min(MAX_QTY, Math.max(MIN_QTY, Number(b.dataset.qty)));
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+    input.addEventListener('change', function () {
+      state.boxOptions[input.dataset.opt] = input.checked;
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-extra-plus]'), function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.extraPlus;
+      if (state.extras[k] < MAX_EXTRA) { state.extras[k] += 1; render(); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-extra-minus]'), function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.extraMinus;
+      if (state.extras[k] > 0) { state.extras[k] -= 1; render(); }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-delivery]'), function (b) {
+    b.addEventListener('click', function () {
+      state.delivery = b.dataset.delivery;
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+    b.addEventListener('click', function () {
+      state.date = b.dataset.date;
+      render();
+    });
+  });
+
+  /* ---------- toast ---------- */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- clipboard ---------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) {
+          resolve(false);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* ---------- sheet ---------- */
+  function openSheet() {
+    lastFocused = document.activeElement;
+    summaryTextEl.textContent = buildSummary();
+    backdropEl.hidden = false;
+    requestAnimationFrame(function () { backdropEl.classList.add('is-open'); });
+    setTimeout(function () { copyBtn.focus(); }, 60);
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    backdropEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(function () { backdropEl.hidden = true; }, 200);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdropEl.addEventListener('click', function (e) {
+    if (e.target === backdropEl) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !backdropEl.hidden) closeSheet();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    copyText(buildSummary()).then(function (ok) {
+      if (ok) {
+        copyBtn.textContent = '복사됨';
+        showToast('주문서가 복사되었습니다.');
+        setTimeout(function () { copyBtn.textContent = '복사하기'; }, 1600);
+      } else {
+        showToast('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.');
+      }
+    });
+  });
+
+  shareBtn.addEventListener('click', function () {
+    var text = buildSummary();
+    if (navigator.share) {
+      navigator.share({ title: '봄키친 단체 도시락 예상 견적', text: text }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(text).then(function (ok) {
+          showToast(ok ? '공유 대신 복사되었습니다.' : '공유를 사용할 수 없습니다.');
+        });
+      });
+    } else {
+      copyText(text).then(function (ok) {
+        showToast(ok ? '공유가 지원되지 않아 복사했습니다.' : '공유를 사용할 수 없습니다.');
+      });
+    }
+  });
+
+  /* ---------- init ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
