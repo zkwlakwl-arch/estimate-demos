@@ -98,6 +98,10 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
   position:absolute;top:10px;right:10px;border:1px solid #e3caa0;background:#fff;
   border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;color:#8a6516;
 }
+.notice-empty{
+  display:block;width:100%;text-align:left;background:#fff;border:1px dashed #cfd8d2;
+  border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:13px;font-weight:700;color:#6b7a72;
+}
 
 /* ---------- summary ---------- */
 .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}

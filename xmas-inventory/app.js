@@ -451,8 +451,10 @@ function noticeEl() {
   return box;
 }
 function renderNotice() {
+  const has = !!(state.notice && state.notice.text);
   const bar = $("#noticeBar");
-  bar.hidden = !(state.notice && state.notice.text);
+  bar.hidden = !has;
+  $("#noticeEmpty").hidden = has;
   if (state.notice && state.notice.text) {
     $("#noticeText").textContent = state.notice.text;
     $("#noticeMeta").textContent = (state.notice.by || "") + " · " + fmtRel(state.notice.at);
@@ -550,6 +552,7 @@ function openNoticeSheet() {
   setTimeout(() => $("#noticeInput").focus(), 60);
 }
 $("#noticeEdit").addEventListener("click", openNoticeSheet);
+$("#noticeEmpty").addEventListener("click", openNoticeSheet);
 $("#noticeSave").addEventListener("click", () => {
   const text = $("#noticeInput").value.trim();
   set(ref(db, "meta/notice"), text ? { text, by: myName || "익명", at: now() } : null)
