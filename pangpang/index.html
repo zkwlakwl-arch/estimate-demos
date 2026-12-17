@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>팡팡샷 · 대관 요금 견적 (제안용 데모)</title>
+<meta name="description" content="서울 성수동 팡팡샷 공개 요금표 기준 예상 대관 금액 계산. 시간당 33,000원(기본 3시간·4인), 4인 초과 1인·1시간당 5,500원 실제 계산. 공개 요금표 기반 제안용 데모이며 공식 홈페이지가 아닙니다.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#F5F5F7; --surface:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --subtle:#86868B;
+  --line:#E5E5EA; --div:#F0F0F2; --accent:#0071E3; --accent-dark:#0062C4; --soft:#EAF3FE;
+  --warn:#8A4B00; --warn-bg:#FFF4E5; --fill:#F5F5F7; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.5;letter-spacing:-.01em;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:inherit}
+.page{min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;background:var(--bg);display:flex;flex-direction:column;min-height:100vh;position:relative}
+@media (min-width:560px){
+  .page{padding:28px 16px 0}
+  .app{min-height:calc(100vh - 28px);border:1px solid var(--line);border-bottom:none;border-radius:30px 30px 0 0;overflow:clip;box-shadow:0 24px 60px rgba(0,0,0,.06)}
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 24px 0}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.brand-sub{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--subtle);margin-top:3px}
+.tag{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:6px 10px}
+.notice{
+  margin:14px 16px 0;padding:11px 14px;border-radius:14px;background:#FFF8E6;border:1px solid #F2DFAE;
+  color:#6E4B00;font-size:12.5px;font-weight:600;line-height:1.5;text-align:center;word-break:keep-all;
+}
+main{padding:0 16px 24px;flex:1}
+.hero{padding:22px 8px 16px}
+.eyebrow{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:5px 10px}
+h1{margin:0;font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.045em;word-break:keep-all}
+.hero-sub{margin:12px 0 0;font-size:15px;color:var(--muted);line-height:1.62;word-break:keep-all}
+.hero-meta{margin:12px 0 0;font-size:12.5px;color:var(--subtle);line-height:1.6;word-break:keep-all}
+.hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;padding:11px 17px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.hero-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 18px}
+.badge{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.card h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.03em}
+.card > p.lead{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.rate-table{margin-top:14px;border-top:1px solid var(--line)}
+.rate-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--div);font-size:14px}
+.rate-row:first-child{border-top:none}
+.rate-row .rl{color:var(--ink);line-height:1.45}
+.rate-row .rl small{display:block;font-size:11.5px;color:var(--subtle);margin-top:2px}
+.rate-row .rv{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.quote-intro{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 8px 12px}
+.quote-intro h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.035em}
+.quote-intro span{font-size:11.5px;color:var(--subtle);white-space:nowrap}
+.step-head{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.step-no{font-size:13px;font-weight:600;color:var(--subtle);font-variant-numeric:tabular-nums}
+.step-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.025em}
+.step-hint{margin-left:auto;font-size:12px;color:var(--subtle);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid transparent;background:var(--fill);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:#D2D2D7}
+.chip.is-active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan{text-align:left;background:var(--fill);border:1.5px solid transparent;border-radius:14px;padding:13px;cursor:pointer;display:flex;flex-direction:column;min-height:96px;transition:background .15s,border-color .15s,transform .1s}
+.plan:hover{border-color:#D2D2D7}
+.plan:active{transform:scale(.985)}
+.plan:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plan .p-name{font-size:14px;font-weight:600;letter-spacing:-.025em;line-height:1.35}
+.plan .p-desc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45;flex:1;word-break:keep-all}
+.plan .p-price{font-size:14.5px;font-weight:700;letter-spacing:-.02em;margin-top:9px;font-variant-numeric:tabular-nums}
+.plan.is-active{background:var(--accent);border-color:var(--accent)}
+.plan.is-active .p-name,.plan.is-active .p-price{color:#fff}
+.plan.is-active .p-desc{color:rgba(255,255,255,.82)}
+.plan.solo{grid-column:1 / -1}
+.qty-display{display:flex;align-items:baseline;gap:4px;margin:0}
+#qtyValue,#peopleValue{font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.qty-display .unit{font-size:16px;font-weight:500;margin-right:6px}
+.qty-display .side{font-size:12.5px;color:var(--subtle)}
+.qty-controls{display:flex;align-items:center;gap:12px;margin:10px 0 0}
+.qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--fill);font-size:22px;font-weight:500;line-height:1;display:grid;place-items:center;cursor:pointer}
+.qty-btn:hover{background:#E8E8ED}
+.qty-btn:active{transform:scale(.94)}
+.qty-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qty-btn:disabled{opacity:.32;cursor:default}
+.qty-note{font-size:12px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.fineprint{margin:12px 0 0;font-size:12px;color:var(--subtle);line-height:1.55;word-break:keep-all}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;scroll-margin-top:16px}
+.result .eyebrow2{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--muted)}
+.result-amount{margin:0;display:flex;align-items:baseline;gap:2px;font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.result-amount .won{font-size:19px;font-weight:500;color:var(--muted);margin-left:2px}
+.result-meta{margin:8px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
+.breakdown{margin-top:18px;border-top:1px solid var(--line)}
+.bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;font-size:14px}
+.bd-row + .bd-row{border-top:1px solid var(--div)}
+.bd-label{line-height:1.45}
+.bd-label small{display:block;font-size:12px;color:var(--subtle);margin-top:2px}
+.bd-value{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bd-value.unconfirmed{color:var(--warn);font-weight:600}
+.bd-row.total{border-top:1px solid var(--line);margin-top:2px;padding-top:14px}
+.bd-row.total .bd-label{font-weight:600}
+.bd-row.total .bd-value{font-size:15px;font-weight:600}
+.mini-warn{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:12.5px;font-weight:500;line-height:1.5;word-break:keep-all}
+.mini-warn[hidden]{display:none}
+.msg-label{display:block;font-weight:650;margin:18px 0 8px;font-size:13.5px}
+textarea{width:100%;min-height:118px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);background:var(--bg);resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.copy{width:100%;margin-top:10px;padding:14px 10px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+.check-list{margin:14px 0 0;padding:0;list-style:none}
+.check-list li{position:relative;padding:10px 0 10px 20px;border-top:1px solid var(--div);font-size:13.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.check-list li:first-child{border-top:none;padding-top:0}
+.check-list li::before{content:"·";position:absolute;left:4px;top:10px;color:var(--warn);font-weight:700}
+.check-list li:first-child::before{top:0}
+.check-list strong{color:var(--ink);font-weight:600}
+.faq{border-top:1px solid var(--div);margin-top:12px}
+.faq:first-of-type{margin-top:14px}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:14px 0;font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--accent);line-height:1.55}
+.faq summary .plus{margin-left:auto;flex:0 0 auto;width:18px;height:18px;position:relative;margin-top:3px}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;background:#C7C7CC;border-radius:2px;transition:transform .18s,background .18s}
+.faq summary .plus::before{left:0;top:8px;width:18px;height:2px}
+.faq summary .plus::after{left:8px;top:0;width:2px;height:18px}
+.faq[open] summary .plus::after{transform:rotate(90deg);opacity:0}
+.faq[open] summary .plus::before{background:var(--accent)}
+.faq .a{margin:-4px 0 14px;padding:0 22px 0 22px;font-size:13.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.footer{padding:6px 24px 28px;text-align:center;font-size:12px;color:var(--subtle);line-height:1.75;word-break:keep-all}
+.footer .foot-brand{display:block;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+.footer .foot-note{margin-top:10px;font-size:11px;color:var(--subtle)}
+.sticky-bar{position:sticky;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.9);border-top:1px solid var(--line);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+@media (min-width:560px){.sticky-bar{border-radius:0 0 30px 30px}}
+.sticky-price{flex:1;min-width:0;line-height:1.25}
+.sticky-price span{display:block;font-size:12px;color:var(--muted)}
+.sticky-price strong{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cta{flex:0 0 auto;border:none;cursor:pointer;background:var(--accent);color:#fff;border-radius:999px;padding:12px 18px;min-height:46px;font-size:14px;font-weight:600;white-space:nowrap}
+.cta:hover{background:var(--accent-dark)}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,8px);z-index:80;pointer-events:none;background:rgba(29,29,31,.92);color:#fff;font-size:13px;font-weight:500;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.16);opacity:0;transition:opacity .2s,transform .2s;max-width:calc(100vw - 48px);text-align:center}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:360px){
+  h1{font-size:25px}
+  .result-amount{font-size:32px}
+  .cta{padding:12px 14px;font-size:13px}
+  .sticky-price strong{font-size:17px}
+  .plan{min-height:92px;padding:12px 11px}
+  .rate-row{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="app">
+
+  <header class="topbar">
+    <div>
+      <strong class="brand-name">팡팡샷</strong>
+      <span class="brand-sub">PANGPANG SHOT · SEONGSU</span>
+    </div>
+    <span class="tag">제안용 데모</span>
+  </header>
+
+  <p class="notice">공개 요금표 기반 제안용 데모 · 공식 홈페이지 아님</p>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">서울 성동구 성수동 · 파티룸 대관</p>
+      <h1>4명이 넘어도,<br>인원까지 넣어 계산합니다.</h1>
+      <p class="hero-sub">시간당 33,000원에 기본 3시간·4인 기준, 4인 초과는 1인·1시간당 5,500원. 공개된 조건을 그대로 계산기에 넣어 인원이 늘어도 예상 금액이 바로 정확히 나옵니다.</p>
+      <p class="hero-meta">시간당 33,000원 · 기본 3시간·4인 · 4인 초과 1인·1시간당 5,500원 (공개 요금표 기준)</p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="#quote">요금 계산하기</a>
+        <a class="hero-btn" href="#rates">공개 요금표</a>
+      </div>
+    </section>
+
+    <div class="badge-row">
+              <span class="badge">기본 3시간</span>
+                <span class="badge">4인 초과 인원 자동 계산</span>
+                <span class="badge">시간당 33,000원</span>
+    </div>
+
+    <section class="card" id="rates">
+      <h2>공개 요금표</h2>
+      <p class="lead">업체가 공개한 요금표를 그대로 정리했습니다. 4인 초과 요금까지 공개되어 있어 실제로 계산에 넣었습니다.</p>
+      <div class="rate-table">
+                <div class="rate-row"><span class="rl">시간당<small>기본 3시간 · 4인 기준</small></span><span class="rv">33,000원</span></div>
+        <div class="rate-row"><span class="rl">4인 초과 인원<small>1인 · 1시간당</small></span><span class="rv">5,500원</span></div>
+      </div>
+      <p class="fineprint">출처: 업체가 공개한 요금표. 이후 변경되었을 수 있습니다.</p>
+    </section>
+
+    <div class="quote-intro" id="quote">
+      <h2>예상 요금 계산</h2>
+      <span>데모용 예상치</span>
+    </div>
+
+    <section class="card" aria-labelledby="dayTitle">
+      <div class="step-head">
+        <span class="step-no">01</span>
+        <h2 id="dayTitle">요일</h2>
+        <span class="step-hint" id="dayHint">구분 없음</span>
+      </div>
+      <div class="chips" role="radiogroup" aria-label="요일 구분">
+        <button type="button" class="chip is-active" data-day="weekday" role="radio" aria-checked="true">평일</button>
+        <button type="button" class="chip" data-day="weekend" role="radio" aria-checked="false">주말</button>
+      </div>
+      <p class="fineprint">공개 자료에 평일·주말 구분이 없어 같은 단가로 계산합니다. 주말 차액이 있으면 업체 확인이 필요합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="planTitle">
+      <div class="step-head">
+        <span class="step-no">02</span>
+        <h2 id="planTitle">이용 형태</h2>
+        <span class="step-hint">1가지 선택</span>
+      </div>
+      <div class="plan-grid" role="radiogroup" aria-labelledby="planTitle" id="plans"></div>
+      <p class="fineprint" id="planNote">공개된 요금은 시간제 단가뿐이라 시간제로만 계산합니다.</p>
+    </section>
+
+    <section class="card" id="hourCard" aria-labelledby="hourTitle">
+      <div class="step-head">
+        <span class="step-no">03</span>
+        <h2 id="hourTitle">이용 시간</h2>
+        <span class="step-hint" id="minHint"></span>
+      </div>
+      <div class="qty-display"><span id="qtyValue">3</span><span class="unit">시간</span><span class="side" id="qtySide"></span></div>
+      <div class="qty-controls">
+        <button type="button" class="qty-btn" id="hourMinus" aria-label="이용 시간 줄이기">−</button>
+        <button type="button" class="qty-btn" id="hourPlus" aria-label="이용 시간 늘리기">+</button>
+        <span class="qty-note" id="hourNote">기본 3시간. 최대 12시간까지 계산되며, 실제 최대 이용 시간은 업체 확인이 필요합니다.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="peopleTitle">
+      <div class="step-head">
+        <span class="step-no">04</span>
+        <h2 id="peopleTitle">인원</h2>
+        <span class="step-hint">기준 4인</span>
+      </div>
+      <div class="qty-display"><span id="peopleValue">4</span><span class="unit">명</span><span class="side" id="peopleSide"></span></div>
+      <div class="qty-controls">
+        <button type="button" class="qty-btn" id="peopleMinus" aria-label="인원 줄이기">−</button>
+        <button type="button" class="qty-btn" id="peoplePlus" aria-label="인원 늘리기">+</button>
+        <span class="qty-note" id="peopleNote">기본 4인. 4인 초과는 1인·1시간당 5,500원으로 실제 계산됩니다.</span>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <p class="eyebrow2">예상 금액 · 데모</p>
+      <p class="result-amount"><span id="total">0</span><span class="won">원</span></p>
+      <p class="result-meta" id="resultMeta"></p>
+      <div class="breakdown" id="breakdown"></div>
+      <p class="mini-warn" id="resultWarn" hidden></p>
+
+      <label class="msg-label" for="msg">예약 문의 문구</label>
+      <textarea id="msg" readonly></textarea>
+      <button type="button" class="copy" id="copyBtn">문의 문구 복사</button>
+      <p class="fineprint">공개 요금표로 계산한 예상 금액입니다. 실제 예약 금액·가능 여부는 업체 확인 후 확정됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>확인되지 않은 항목</h2>
+      <p class="lead">공개된 자료에 없는 내용은 임의로 채우지 않고 비워 두었습니다. 실제 제작 시 업체 확인 후 채웁니다.</p>
+      <ul class="check-list">
+        <li><strong>평일·주말 요금 차이</strong> — 공개 자료에 없음</li>
+        <li><strong>패키지 상품(올데이·올나잇 등)</strong> — 공개 자료에 없음</li>
+        <li><strong>보증금·청소비</strong> — 공개 자료에 없음</li>
+        <li><strong>최대 수용 인원</strong> — 업체 확인 필요</li>
+        <li><strong>정확한 주소·운영시간·주차·편의시설</strong> — 업체 확인 필요</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-wrap">
+                <details class="faq"><summary><span class="q">Q</span><span>이 페이지는 공식 홈페이지인가요?</span><span class="plus" aria-hidden="true"></span></summary><p class="a">아닙니다. 업체가 공개한 요금표를 기준으로 만든 제안용 데모 페이지입니다. 예약·결제는 이 페이지에서 이루어지지 않습니다.</p></details>
+        <details class="faq"><summary><span class="q">Q</span><span>요금은 어떻게 계산되나요?</span><span class="plus" aria-hidden="true"></span></summary><p class="a">시간당 33,000원에 이용 시간을 곱하고, 4인을 넘는 인원은 1인·1시간당 5,500원을 더합니다. 예를 들어 6명 3시간이면 33,000×3 + 5,500×2×3으로 계산됩니다.</p></details>
+        <details class="faq"><summary><span class="q">Q</span><span>5명 3시간이면 얼마인가요?</span><span class="plus" aria-hidden="true"></span></summary><p class="a">33,000원×3시간 = 99,000원에, 초과 1명 5,500원×3시간 = 16,500원을 더해 115,500원입니다.</p></details>
+        <details class="faq"><summary><span class="q">Q</span><span>계산한 금액으로 예약이 확정되나요?</span><span class="plus" aria-hidden="true"></span></summary><p class="a">아닙니다. 예상 금액이며 실제 금액과 예약 가능 여부는 업체 확인 후 확정됩니다.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="foot-brand">팡팡샷</span>
+    서울 성동구 성수동 · 파티룸 대관<br>
+    <span>문의: 인스타그램 DM <strong>@pangpang.shot</strong></span>
+    <div class="foot-note">공개 요금표 기반 제안용 데모 · 공식 홈페이지 아님</div>
+  </footer>
+
+  <div class="sticky-bar">
+    <div class="sticky-price">
+      <span>예상 금액 · 데모</span>
+      <strong id="stickyTotal">0원</strong>
+    </div>
+    <button type="button" class="cta" id="ctaCopy">문의 문구 복사</button>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var CFG = {"brand": "팡팡샷", "minHours": 3, "maxHours": 12, "basePeople": 4, "maxPeople": 20, "perPersonPerHour": 5500, "deposit": null, "plans": [{"id": "hour", "name": "시간제", "type": "hourly", "desc": "기본 3시간 · 4인 기준", "rate": {"weekday": 33000, "weekend": 33000}}]};
+  var DAY = { weekday: '평일', weekend: '주말' };
+  var state = { day: 'weekday', plan: CFG.plans[0].id, hours: CFG.minHours, people: CFG.basePeople };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function row(label, note, value, cls) {
+    return '<div class="bd-row' + (cls ? ' ' + cls : '') + '">' +
+      '<span class="bd-label">' + esc(label) + (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value' + (cls === 'unconfirmed' ? ' unconfirmed' : '') + '">' + esc(value) + '</span></div>';
+  }
+
+  /* ---- 이용 형태 버튼 ---- */
+  var plansEl = $('plans');
+  plansEl.innerHTML = CFG.plans.map(function (p) {
+    return '<button type="button" class="plan' + (CFG.plans.length === 1 ? ' solo' : '') + '" data-plan="' + p.id + '" role="radio" aria-checked="false">' +
+      '<span class="p-name">' + esc(p.name) + '</span>' +
+      '<span class="p-desc">' + esc(p.desc) + '</span>' +
+      '<span class="p-price" data-price="' + p.id + '"></span></button>';
+  }).join('');
+
+  function planById(id) {
+    for (var i = 0; i < CFG.plans.length; i++) if (CFG.plans[i].id === id) return CFG.plans[i];
+    return CFG.plans[0];
+  }
+  function isHourly(p) { return p.type === 'hourly'; }
+  function planPrice(p, day) {
+    if (isHourly(p)) return p.rate[day] * state.hours;
+    return p.price[day];
+  }
+
+  function calc() {
+    var p = planById(state.plan);
+    var base, extraPeople = Math.max(0, state.people - CFG.basePeople);
+    var peopleFee = 0, peopleKnown = true;
+    if (isHourly(p)) {
+      base = p.rate[state.day] * state.hours;
+      if (CFG.perPersonPerHour != null) {
+        peopleFee = extraPeople * CFG.perPersonPerHour * state.hours;
+      } else if (extraPeople > 0) {
+        peopleKnown = false;
+      }
+    } else {
+      base = p.price[state.day];
+      if (extraPeople > 0) peopleKnown = false;
+    }
+    var total = base + peopleFee;
+    return { plan: p, base: base, extraPeople: extraPeople, peopleFee: peopleFee, peopleKnown: peopleKnown, total: total };
+  }
+
+  function render() {
+    var c = calc();
+    var p = c.plan;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-day]'), function (b) {
+      var on = b.dataset.day === state.day;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.plan'), function (b) {
+      var pp = planById(b.dataset.plan);
+      var on = pp.id === state.plan;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      var priceEl = b.querySelector('.p-price');
+      if (priceEl) {
+        priceEl.textContent = isHourly(pp)
+          ? won(pp.rate[state.day]) + '원/시간'
+          : won(pp.price[state.day]) + '원';
+      }
+    });
+
+    var hourly = isHourly(p);
+    $('hourCard').hidden = !hourly;
+    $('qtyValue').textContent = state.hours;
+    $('qtySide').textContent = hourly ? '시간당 ' + won(p.rate[state.day]) + '원' : '';
+    $('minHint').textContent = '최소 ' + CFG.minHours + '시간';
+    $('hourMinus').disabled = state.hours <= CFG.minHours;
+    $('hourPlus').disabled = state.hours >= CFG.maxHours;
+
+    $('peopleValue').textContent = state.people;
+    $('peopleMinus').disabled = state.people <= 1;
+    $('peoplePlus').disabled = state.people >= CFG.maxPeople;
+    $('peopleSide').textContent = c.extraPeople > 0 ? '기준 ' + CFG.basePeople + '인 + ' + c.extraPeople + '명' : '기준 인원';
+
+    $('total').textContent = won(c.total);
+    $('stickyTotal').textContent = won(c.total) + '원';
+
+    var planLabel = p.name + (hourly ? ' ' + state.hours + '시간' : ' (' + p.time + ')');
+    $('resultMeta').textContent = DAY[state.day] + ' · ' + planLabel + ' · ' + state.people + '명';
+
+    var rows = [];
+    if (hourly) {
+      rows.push(row('시간 이용료', DAY[state.day] + ' 시간당 ' + won(p.rate[state.day]) + '원 × ' + state.hours + '시간', won(c.base) + '원'));
+    } else {
+      rows.push(row(p.name, p.time + ' · ' + DAY[state.day], won(c.base) + '원'));
+    }
+    if (c.extraPeople > 0) {
+      if (c.peopleKnown) {
+        rows.push(row('4인 초과 ' + c.extraPeople + '명', '1인·1시간당 ' + won(CFG.perPersonPerHour) + '원 × ' + state.hours + '시간', '+' + won(c.peopleFee) + '원'));
+      } else {
+        rows.push(row('4인 초과 ' + c.extraPeople + '명', '공개 자료에 없는 항목', '업체 확인 필요', 'unconfirmed'));
+      }
+    }
+    if (CFG.deposit) {
+      rows.push(row('보증금 ' + won(CFG.deposit) + '원', '합계와 별도 · 퇴실 시 반환 (공개 안내)', '별도'));
+    }
+    rows.push(row('예상 합계', '데모용 예상치', won(c.total) + '원', 'total'));
+    $('breakdown').innerHTML = rows.join('');
+
+    var warnEl = $('resultWarn');
+    if (!c.peopleKnown) {
+      warnEl.hidden = false;
+      warnEl.textContent = '4인 초과 인원 요금이 공개되어 있지 않아 합계에 넣지 않았습니다. 실제 금액은 업체 확인이 필요합니다.';
+    } else {
+      warnEl.hidden = true;
+      warnEl.textContent = '';
+    }
+
+    $('msg').value = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    c = c || calc();
+    var p = c.plan;
+    var hourly = isHourly(p);
+    var lines = [];
+    lines.push('[' + CFG.brand + ' 이용 문의]');
+    lines.push('· 요일: ' + DAY[state.day]);
+    lines.push('· 이용 형태: ' + p.name + (hourly ? ' ' + state.hours + '시간 (시간당 ' + won(p.rate[state.day]) + '원)' : ' (' + p.time + ')'));
+    lines.push('· 인원: ' + state.people + '명 (기준 ' + CFG.basePeople + '인)');
+    lines.push('· 예상 금액: ' + won(c.total) + '원');
+    if (c.extraPeople > 0 && c.peopleKnown) {
+      lines.push('· 4인 초과 ' + c.extraPeople + '명 요금 ' + won(c.peopleFee) + '원 포함');
+    }
+    if (c.extraPeople > 0 && !c.peopleKnown) {
+      lines.push('· 4인 초과 ' + c.extraPeople + '명 요금은 미포함 (단가 확인 부탁드립니다)');
+    }
+    if (CFG.deposit) {
+      lines.push('· 보증금 ' + won(CFG.deposit) + '원은 합계와 별도 (퇴실 시 반환)');
+    }
+    lines.push('');
+    lines.push('공개 요금표로 계산한 예상 금액입니다. 실제 금액과 예약 가능 여부 확인 부탁드립니다.');
+    return lines.join('\n');
+  }
+
+  /* ---- 복사 ---- */
+  var toastEl = $('toast'), toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) { resolve(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else { fallback(); }
+    });
+  }
+  function doCopy(btn) {
+    var text = $('msg').value;
+    copyText(text).then(function (ok) {
+      if (ok) {
+        showToast('문의 문구를 복사했습니다');
+        if (btn) {
+          var before = btn.textContent;
+          btn.textContent = '복사했습니다';
+          setTimeout(function () { btn.textContent = before; }, 1600);
+        }
+      } else {
+        showToast('복사가 되지 않았습니다. 문의 문구를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+
+  /* ---- 이벤트 ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-day]'), function (b) {
+    b.addEventListener('click', function () { state.day = b.dataset.day; render(); });
+  });
+  plansEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.plan') : null;
+    if (!btn) return;
+    state.plan = btn.dataset.plan;
+    render();
+  });
+  $('hourMinus').addEventListener('click', function () { if (state.hours > CFG.minHours) { state.hours -= 1; render(); } });
+  $('hourPlus').addEventListener('click', function () { if (state.hours < CFG.maxHours) { state.hours += 1; render(); } });
+  $('peopleMinus').addEventListener('click', function () { if (state.people > 1) { state.people -= 1; render(); } });
+  $('peoplePlus').addEventListener('click', function () { if (state.people < CFG.maxPeople) { state.people += 1; render(); } });
+  $('copyBtn').addEventListener('click', function () { doCopy(this); });
+  $('ctaCopy').addEventListener('click', function () { doCopy(this); });
+
+  render();
+})();
+</script>
+</body>
+</html>
