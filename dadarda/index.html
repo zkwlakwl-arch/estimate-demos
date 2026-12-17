@@ -245,7 +245,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 
     <section class="card" aria-labelledby="peopleTitle">
       <div class="step-head">
-        <span class="step-no">04</span>
+        <span class="step-no" id="peopleStepNo">04</span>
         <h2 id="peopleTitle">인원</h2>
         <span class="step-hint">기준 4인</span>
       </div>
@@ -399,6 +399,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     $('hourMinus').disabled = state.hours <= CFG.minHours;
     $('hourPlus').disabled = state.hours >= CFG.maxHours;
 
+    $('peopleStepNo').textContent = hourly ? '04' : '03';
     $('peopleValue').textContent = state.people;
     $('peopleMinus').disabled = state.people <= 1;
     $('peoplePlus').disabled = state.people >= CFG.maxPeople;
