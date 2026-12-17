@@ -296,7 +296,7 @@ const pendingMemo = new Map();
 
 function stepQty(item, delta) {
   const cur = state.items[item.id]?.qty;
-  const base = (cur === undefined || cur === null || cur === "") ? (item.target ?? 0) : Number(cur);
+  const base = (cur === undefined || cur === null || cur === "") ? 0 : Number(cur);
   applyQty(item, Math.max(0, base + delta));
   flushQty(item.id);
 }
