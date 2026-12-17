@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3b2e">
+<title>크리스마스 재고 가이드라인</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🎄</span>
+      <div class="brand-text">
+        <h1>크리스마스 재고 가이드라인</h1>
+        <p class="sub">순수 냉장/냉동재고 기준</p>
+      </div>
+    </div>
+    <button id="meBtn" class="me" type="button">이름 설정</button>
+  </div>
+  <div class="top-row second">
+    <div class="sync" id="sync" data-state="connecting">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="syncText">연결 중…</span>
+    </div>
+    <span class="updated" id="updatedText">마지막 업데이트 —</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="화면 선택">
+  <button class="tab is-on" data-tab="stock" role="tab" aria-selected="true" type="button">재고 <span class="tab-count" id="stockCount">0</span></button>
+  <button class="tab" data-tab="notes" role="tab" aria-selected="false" type="button">인수인계 · 특이사항 <span class="tab-count" id="notesCount">0</span></button>
+</nav>
+
+<main>
+  <!-- ============ 재고 ============ -->
+  <section id="panel-stock" class="panel is-on">
+    <div id="noticeBar" class="notice" hidden>
+      <div class="notice-head"><span class="notice-label">📌 공지</span><span class="notice-meta" id="noticeMeta"></span></div>
+      <p id="noticeText"></p>
+      <button class="notice-edit" id="noticeEdit" type="button">수정</button>
+    </div>
+
+    <div class="summary" id="summary">
+      <button class="sum" data-filter="all" type="button"><b id="sumAll">0</b><span>전체</span></button>
+      <button class="sum low" data-filter="low" type="button"><b id="sumLow">0</b><span>부족</span></button>
+      <button class="sum ok" data-filter="ok" type="button"><b id="sumOk">0</b><span>충분</span></button>
+      <button class="sum out" data-filter="out" type="button"><b id="sumOut">0</b><span>품절</span></button>
+      <button class="sum unk" data-filter="unknown" type="button"><b id="sumUnk">0</b><span>미확인</span></button>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="품목 검색" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="상태 필터">
+        <button class="chip is-on" data-filter="all" type="button">전체</button>
+        <button class="chip" data-filter="low" type="button">부족·미달</button>
+        <button class="chip" data-filter="ok" type="button">충분</button>
+        <button class="chip" data-filter="out" type="button">품절</button>
+        <button class="chip" data-filter="unknown" type="button">미확인</button>
+      </div>
+    </div>
+
+    <p class="hintline">가이드라인 수량은 최소 기준입니다. 실제 있는 수량을 넣으면 상태가 자동으로 바뀝니다.</p>
+
+    <ul class="items" id="items"></ul>
+    <p class="empty" id="emptyMsg" hidden>조건에 맞는 품목이 없습니다.</p>
+  </section>
+
+  <!-- ============ 인수인계 ============ -->
+  <section id="panel-notes" class="panel">
+    <div class="card form-card">
+      <div class="form-head">
+        <h2>새로 남기기</h2>
+        <div class="seg" id="noteType" role="group" aria-label="종류">
+          <button class="seg-btn is-on" data-type="handover" type="button">인수인계</button>
+          <button class="seg-btn" data-type="special" type="button">특이사항</button>
+        </div>
+      </div>
+      <textarea id="noteInput" rows="3" placeholder="예) 25일 2부 예약 6팀, 버섯 24일 2kg 입고 예정"></textarea>
+      <div class="form-foot">
+        <span class="writer" id="noteWriter">작성자: —</span>
+        <button class="primary" id="noteSubmit" type="button">등록</button>
+      </div>
+    </div>
+
+    <div class="notice-slot" id="noticeSlot"></div>
+
+    <div class="list-head">
+      <h2>타임라인</h2>
+      <span class="muted" id="notesMeta"></span>
+    </div>
+    <ul class="notes" id="notes"></ul>
+    <p class="empty" id="notesEmpty">아직 남긴 내용이 없습니다.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>실시간 공유 링크 · 팀원에게 그대로 보내면 됩니다</span>
+</footer>
+
+<!-- 이름 설정 -->
+<div class="sheet" id="meSheet" hidden>
+  <div class="sheet-bg" data-close="me"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="meTitle">
+    <h2 id="meTitle">내 이름</h2>
+    <p class="muted">수량을 바꾸거나 글을 남길 때 함께 표시됩니다. 이 기기에만 저장됩니다.</p>
+    <input id="meInput" type="text" maxlength="12" placeholder="예) 재진, 홀A, 주방" autocomplete="off">
+    <div class="sheet-actions">
+      <button class="ghost" data-close="me" type="button">취소</button>
+      <button class="primary" id="meSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 공지 수정 -->
+<div class="sheet" id="noticeSheet" hidden>
+  <div class="sheet-bg" data-close="notice"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <h2 id="noticeTitle">공지</h2>
+    <p class="muted">맨 위에 계속 보이는 공지입니다. 비우고 저장하면 사라집니다.</p>
+    <textarea id="noticeInput" rows="3" placeholder="예) 24일 18시까지 재고 확정"></textarea>
+    <div class="sheet-actions">
+      <button class="ghost" data-close="notice" type="button">취소</button>
+      <button class="primary" id="noticeSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
