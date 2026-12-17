@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>대구 파티룸 댐(DAMM) · 대명동 프라이빗 파티룸 견적</title>
+<meta name="description" content="대구 남구 대명동 파티룸 댐(DAMM). 120인치 빔프로젝터와 5.1 채널 DTS:X 사운드, 닌텐도·보드게임 20종. 평일·주말 패키지를 고르시면 예상 금액을 바로 확인할 수 있습니다.">
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --surface:#FFFFFF;
+    --ink:#1D1D1F;
+    --muted:#6E6E73;
+    --subtle:#86868B;
+    --line:#E5E5EA;
+    --divider:#F0F0F2;
+    --accent:#0071E3;
+    --accent-dark:#0062C4;
+    --accent-soft:#EAF3FE;
+    --warn:#B25000;
+    --warn-bg:#FFF4E5;
+    --fill:#F5F5F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR","Liberation Sans",Arial,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit; color:inherit; letter-spacing:inherit;}
+  a{color:inherit;}
+  .page{min-height:100vh; display:flex; justify-content:center; padding:0;}
+  .app{
+    width:100%;
+    max-width:430px;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  @media (min-width:560px){
+    .page{padding:32px 16px 0;}
+    .app{
+      min-height:calc(100vh - 32px);
+      border:1px solid var(--line);
+      border-bottom:none;
+      border-radius:32px 32px 0 0;
+      overflow:clip;
+      box-shadow:0 24px 60px rgba(0,0,0,.06);
+    }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:24px 24px 0;
+  }
+  .brand-wrap{display:flex; flex-direction:column; line-height:1.2;}
+  .brand-name{font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink);}
+  .brand-en{font-size:10.5px; font-weight:600; letter-spacing:.08em; color:var(--subtle); margin-top:3px;}
+  .topbar-tag{
+    flex:0 0 auto; font-size:11px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- quick nav ---------- */
+  .quicknav{
+    display:flex; gap:8px; padding:16px 24px 0; overflow-x:auto; scrollbar-width:none;
+  }
+  .quicknav::-webkit-scrollbar{display:none;}
+  .quicknav a{
+    flex:0 0 auto; text-decoration:none; font-size:12.5px; font-weight:600; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 13px;
+    white-space:nowrap;
+  }
+  .quicknav a:first-child{color:var(--accent); border-color:#CFE4FA; background:var(--accent-soft);}
+
+  main{padding:0 16px 24px; flex:1;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 8px 22px;}
+  .hero-eyebrow{
+    display:inline-block; margin:0 0 12px; font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:5px 10px; letter-spacing:-.005em;
+  }
+  .hero h1{
+    margin:0; font-size:29px; line-height:1.28; font-weight:700;
+    letter-spacing:-.045em; word-break:keep-all; color:var(--ink);
+  }
+  .hero-sub{
+    margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.6;
+    word-break:keep-all; letter-spacing:-.01em;
+  }
+  .hero-meta{
+    margin:14px 0 0; font-size:12.5px; color:var(--subtle); line-height:1.6; word-break:keep-all;
+  }
+  .hero-actions{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap;}
+  .hero-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    text-decoration:none; border-radius:999px; padding:11px 17px; font-size:13.5px; font-weight:600;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  }
+  .hero-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .hero-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .badge-row{display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 22px;}
+  .badge{
+    font-size:11.5px; font-weight:600; color:var(--muted); background:var(--surface);
+    border:1px solid var(--line); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- cards / sections ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .section-card h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .section-card > p.lead{margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.65; word-break:keep-all;}
+
+  .strength-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; margin-top:18px;}
+  .strength{padding-top:14px; border-top:1px solid var(--divider);}
+  .strength .no{
+    display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; margin-bottom:7px;
+  }
+  .strength strong{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.02em; line-height:1.4; word-break:keep-all;}
+  .strength span{display:block; font-size:12px; color:var(--muted); line-height:1.55; margin-top:4px; word-break:keep-all;}
+  .case-line{margin-top:16px; padding-top:14px; border-top:1px solid var(--divider);}
+  .case-line h3{margin:0 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .case-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .case-chips span{
+    font-size:11.5px; color:var(--muted); background:var(--fill); border-radius:8px; padding:5px 9px;
+    line-height:1.35; word-break:keep-all;
+  }
+
+  .quote-intro{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:26px 8px 12px;}
+  .quote-intro h2{margin:0; font-size:22px; font-weight:700; letter-spacing:-.035em;}
+  .quote-intro span{font-size:11.5px; color:var(--subtle); white-space:nowrap;}
+
+  .step-head{display:flex; align-items:baseline; gap:8px; margin-bottom:14px;}
+  .step-no{font-size:13px; font-weight:600; color:var(--subtle); font-variant-numeric:tabular-nums;}
+  .step-head h2{margin:0; font-size:17px; font-weight:600; letter-spacing:-.025em;}
+  .step-hint{margin-left:auto; font-size:12px; color:var(--subtle); font-weight:400; text-align:right;}
+
+  .group-label{margin:14px 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .group-label:first-of-type{margin-top:0;}
+
+  /* menu cards */
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .menu-opt{
+    text-align:left; background:var(--fill); border:1.5px solid transparent;
+    border-radius:14px; padding:13px 13px 12px; cursor:pointer; position:relative;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+    display:flex; flex-direction:column; min-height:112px;
+  }
+  .menu-opt:hover{border-color:#D2D2D7;}
+  .menu-opt:active{transform:scale(.985);}
+  .menu-opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .menu-opt .m-name{display:block; font-size:14px; font-weight:600; letter-spacing:-.025em; color:var(--ink); line-height:1.35; word-break:keep-all;}
+  .menu-opt .m-desc{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45; word-break:keep-all; flex:1;}
+  .menu-opt .m-foot{display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:9px;}
+  .menu-opt .m-price{font-size:14.5px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .menu-opt .m-lead{font-size:10.5px; font-weight:500; color:var(--subtle); white-space:nowrap;}
+  .menu-opt.is-active{background:var(--accent); border-color:var(--accent);}
+  .menu-opt.is-active .m-name,.menu-opt.is-active .m-price{color:#fff;}
+  .menu-opt.is-active .m-desc,.menu-opt.is-active .m-lead{color:rgba(255,255,255,.8);}
+
+  /* quantity stepper */
+  .qty-display{display:flex; align-items:baseline; gap:4px; margin:0 0 2px;}
+  #qtyValue{font-size:42px; font-weight:700; letter-spacing:-.04em; line-height:1.05; font-variant-numeric:tabular-nums;}
+  .qty-display .unit{font-size:17px; font-weight:500; margin-right:6px;}
+  .qty-display .people{font-size:12.5px; color:var(--subtle);}
+  .qty-controls{display:flex; align-items:center; gap:12px; margin:10px 0 12px;}
+  .qty-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:22px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .qty-btn:hover{background:#E8E8ED;}
+  .qty-btn:active{transform:scale(.94);}
+  .qty-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .qty-btn:disabled{opacity:.32; cursor:default; transform:none;}
+  .qty-controls .qty-note{font-size:12px; color:var(--muted); line-height:1.45; word-break:keep-all;}
+  .presets{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;}
+  .preset{
+    border:1px solid var(--line); background:var(--fill); border-radius:10px;
+    padding:9px 0; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, color .15s ease; font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{border-color:#D2D2D7;}
+  .preset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset.is-active{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+  /* checkbox list */
+  .option-list{display:flex; flex-direction:column;}
+  .opt{display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line); cursor:pointer; position:relative;}
+  .opt:first-child{border-top:none; padding-top:2px;}
+  .opt:last-child{padding-bottom:2px;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt-box{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid #C7C7CC; background:#fff; position:relative;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent);}
+  .opt input:checked + .opt-box::after{
+    content:""; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.3l2.7 2.7 5.7-6' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .opt input:focus-visible + .opt-box{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt-text{flex:1; min-width:0;}
+  .opt-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; color:var(--ink); line-height:1.4;}
+  .opt-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; word-break:keep-all;}
+  .opt-price{font-size:13px; font-weight:500; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+
+  /* extra menu rows with stepper */
+  .unit-row{display:flex; align-items:center; gap:10px; padding:13px 0; border-top:1px solid var(--line);}
+  .unit-row:first-child{border-top:none; padding-top:2px;}
+  .unit-row:last-child{padding-bottom:2px;}
+  .unit-text{flex:1; min-width:0;}
+  .unit-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; line-height:1.4;}
+  .unit-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .unit-row.is-on .unit-name{font-weight:600;}
+  .unit-row.is-on .unit-desc{color:var(--accent);}
+  .stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto;}
+  .step-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:18px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .step-btn:hover{background:#E8E8ED;}
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .step-btn:disabled{opacity:.35; cursor:default; transform:none;}
+  .step-count{width:28px; text-align:center; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums;}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1.5px solid transparent; background:var(--fill); border-radius:999px;
+    padding:9px 14px; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{border-color:#D2D2D7;}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .chip.is-active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .chip small{font-size:11px; font-weight:400; opacity:.75; margin-left:2px;}
+
+  .fineprint{margin:12px 0 0; font-size:12px; color:var(--subtle); line-height:1.55; word-break:keep-all;}
+  .warn{
+    margin:12px 0 0; padding:11px 13px; border-radius:12px; background:var(--warn-bg); color:var(--warn);
+    font-size:12.5px; font-weight:500; line-height:1.5; word-break:keep-all;
+  }
+  .warn[hidden]{display:none;}
+
+  /* ---------- result ---------- */
+  .result{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    scroll-margin-top:16px;
+  }
+  .eyebrow{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .result-amount{
+    margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px;
+    font-size:38px; font-weight:700; letter-spacing:-.045em; line-height:1.15;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .result-amount .won{font-size:19px; font-weight:500; color:var(--muted); margin-left:2px;}
+  .result-meta{margin:8px 0 0; font-size:13px; color:var(--muted); font-weight:400; word-break:keep-all;}
+
+  .breakdown{margin-top:20px; padding-top:2px; border-top:1px solid var(--line);}
+  .bd-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; font-size:14px;}
+  .bd-row + .bd-row{border-top:1px solid var(--divider);}
+  .bd-label{color:var(--ink); line-height:1.45;}
+  .bd-label small{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+  .bd-value{font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .bd-value.free{color:var(--accent);}
+  .bd-row.total{border-top:1px solid var(--line); margin-top:2px; padding-top:14px;}
+  .bd-row.total .bd-label{font-weight:600;}
+  .bd-row.total .bd-value{font-size:15px; font-weight:600;}
+
+  .included{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .included h3{margin:0 0 10px; font-size:12px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .included ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;}
+  .included li{position:relative; padding-left:14px; font-size:12.5px; line-height:1.45; color:var(--muted); word-break:keep-all;}
+  .included li::before{content:"·"; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700;}
+  .result .fineprint{border-top:1px solid var(--line); padding-top:14px; margin-top:16px; color:var(--subtle);}
+
+  /* ---------- FAQ ---------- */
+  .faq-card{padding:8px 20px 8px;}
+  .faq-card > h2{padding:14px 0 6px; margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .faq-card > p.lead{margin:0 0 6px; font-size:13px; color:var(--muted); line-height:1.6; word-break:keep-all;}
+  .faq{border-top:1px solid var(--divider);}
+  .faq:first-of-type{border-top:none;}
+  .faq summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:15px 0; font-size:14.5px; font-weight:600; letter-spacing:-.02em; line-height:1.45; word-break:keep-all;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .q{flex:0 0 auto; font-size:13px; font-weight:700; color:var(--accent); line-height:1.55;}
+  .faq summary .plus{
+    margin-left:auto; flex:0 0 auto; width:18px; height:18px; position:relative; margin-top:3px;
+  }
+  .faq summary .plus::before,.faq summary .plus::after{
+    content:""; position:absolute; background:#C7C7CC; border-radius:2px; transition:transform .18s ease, background .18s ease;
+  }
+  .faq summary .plus::before{left:0; top:8px; width:18px; height:2px;}
+  .faq summary .plus::after{left:8px; top:0; width:2px; height:18px;}
+  .faq[open] summary .plus::after{transform:rotate(90deg); opacity:0;}
+  .faq[open] summary .plus::before{background:var(--accent);}
+  .faq summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px;}
+  .faq .a{margin:-4px 0 0; padding:0 26px 16px 22px; font-size:13.5px; color:var(--muted); line-height:1.7; word-break:keep-all;}
+
+  /* ---------- footer ---------- */
+  .footer{padding:8px 24px 28px; text-align:center; font-size:12px; color:var(--subtle); line-height:1.75; word-break:keep-all;}
+  .footer strong{color:var(--muted); font-weight:600;}
+  .footer .foot-brand{display:block; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:4px;}
+  .footer .foot-links{margin-top:8px; color:var(--muted);}
+  .footer .foot-note{margin-top:10px; font-size:11px; color:var(--subtle);}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-bar{
+    position:sticky; bottom:0; z-index:30;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.88);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  @media (min-width:560px){.sticky-bar{border-radius:0 0 32px 32px;}}
+  .sticky-price{flex:1; min-width:0; line-height:1.25;}
+  .sticky-price span{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sticky-price strong{display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .cta{
+    flex:0 0 auto; border:none; cursor:pointer; background:var(--accent); color:#fff;
+    border-radius:999px; padding:12px 18px; min-height:46px; font-size:14px; font-weight:600;
+    letter-spacing:-.01em; white-space:nowrap; transition:background .15s ease, transform .1s ease;
+  }
+  .cta:hover{background:var(--accent-dark);}
+  .cta:active{transform:scale(.98);}
+  .cta:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px;}
+
+  /* ---------- summary sheet ---------- */
+  .sheet-backdrop{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.36); display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .2s ease;}
+  .sheet-backdrop[hidden]{display:none;}
+  .sheet-backdrop.is-open{opacity:1;}
+  .sheet{
+    width:100%; max-width:430px; background:#fff; border-radius:24px 24px 0 0;
+    padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.16);
+    transform:translateY(18px); transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .sheet-backdrop.is-open .sheet{transform:translateY(0);}
+  .sheet-grip{width:36px; height:4px; border-radius:999px; background:#D2D2D7; margin:2px auto 16px;}
+  .sheet h2{margin:0; font-size:20px; font-weight:700; letter-spacing:-.03em;}
+  .sheet-sub{margin:6px 0 14px; font-size:13px; color:var(--muted); line-height:1.5; word-break:keep-all;}
+  #summaryText{
+    margin:0; padding:14px 16px; background:var(--bg); border:none; border-radius:14px;
+    font-family:inherit; font-size:13px; line-height:1.66; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; max-height:40vh; overflow-y:auto;
+  }
+  .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .btn{border-radius:999px; padding:14px 10px; font-size:15px; font-weight:600; cursor:pointer; transition:background .15s ease; border:none;}
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .btn.ghost{background:var(--bg); color:var(--ink);}
+  .btn.ghost:hover{background:#E8E8ED;}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sheet-close{display:block; width:100%; margin-top:6px; padding:12px 0; background:none; border:none; font-size:15px; font-weight:500; color:var(--accent); cursor:pointer;}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:104px; transform:translate(-50%, 8px); z-index:80; pointer-events:none;
+    background:rgba(29,29,31,.92); color:#fff; font-size:13px; font-weight:500; padding:10px 18px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.16); opacity:0; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 48px); text-align:center;
+  }
+  .toast.is-show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:360px){
+    .hero h1{font-size:26px;}
+    .result-amount{font-size:32px;}
+    .cta{padding:12px 14px; font-size:13px;}
+    .sticky-price strong{font-size:17px;}
+    .included ul{grid-template-columns:1fr;}
+    .strength-grid{grid-template-columns:1fr;}
+    .menu-opt{min-height:104px; padding:12px 11px 11px;}
+    .menu-opt .m-name{font-size:13.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand-wrap">
+        <strong class="brand-name">파티룸 댐</strong>
+        <span class="brand-en">DAMM · DAEGU</span>
+      </div>
+      <span class="topbar-tag">24시간 연중무휴</span>
+    </header>
+
+    <nav class="quicknav" aria-label="페이지 바로가기">
+      <a href="#about">댐 소개</a>
+      <a href="#quote">이용요금 계산</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">예약·문의</a>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="hero-eyebrow">대구 남구 대명동 · 감성 프라이빗 파티룸</p>
+        <h1>평일 낮이든 올나이트든,<br>시간대만 고르면 견적 끝.</h1>
+        <p class="hero-sub">120인치 빔프로젝터와 5.1 채널 DTS:X 사운드, 채광 좋은 2층 공간. 평일·주말 시간대 패키지를 고르시면 예상 금액을 바로 계산해 드립니다.</p>
+        <p class="hero-meta">24시간 연중무휴 · 대구 3호선 남산역 2번 출구 · 노키즈존</p>
+        <div class="hero-actions">
+          <a class="hero-btn primary" href="#quote">패키지 고르고 계산하기</a>
+          <a class="hero-btn" href="#faq">이용 안내 보기</a>
+        </div>
+      </section>
+
+      <div class="badge-row" aria-label="파티룸 댐 특징">
+        <span class="badge">120인치 빔프로젝터</span>
+        <span class="badge">5.1 채널 DTS:X 사운드</span>
+        <span class="badge">닌텐도·보드게임 20종</span>
+        <span class="badge">24시간 연중무휴</span>
+      </div>
+
+      <!-- About -->
+      <section class="card section-card" id="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">대명동, 감성 프라이빗 파티룸 댐(DAMM)</h2>
+        <p class="lead">댐은 대구 남구 성당로46길 58, 2층에 있는 파티룸입니다. 3호선 남산역 2번 출구에서 계명대 대명캠퍼스 후문 방향으로 오시면 됩니다. 120인치 빔프로젝터와 5.1 채널 DTS:X 사운드, 닌텐도와 보드게임 20종, 편안한 모듈소파를 갖춘 프라이빗 공간입니다.</p>
+
+        <div class="strength-grid">
+          <div class="strength">
+            <span class="no">01</span>
+            <strong>120인치 빔프로젝터</strong>
+            <span>5.1 채널 DTS:X 사운드로 영화·게임·파티 영상까지.</span>
+          </div>
+          <div class="strength">
+            <span class="no">02</span>
+            <strong>채광 좋은 2층, 노을 맛집</strong>
+            <span>낮에는 자연광, 해 질 무렵에는 노을과 조명 분위기.</span>
+          </div>
+          <div class="strength">
+            <span class="no">03</span>
+            <strong>닌텐도 + 보드게임 20종</strong>
+            <span>모듈소파에 앉아 편하게 즐길 수 있습니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">04</span>
+            <strong>24시간 연중무휴</strong>
+            <span>평일·주말, 낮 패키지부터 올나이트까지 시간대에 맞춰 예약합니다.</span>
+          </div>
+        </div>
+
+        <div class="case-line">
+          <h3>이런 모임에 이용합니다</h3>
+          <div class="case-chips">
+            <span>생일파티</span>
+            <span>연말모임</span>
+            <span>브라이덜샤워</span>
+            <span>프로포즈</span>
+            <span>홈파티</span>
+            <span>흑백 포토부스</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <div class="quote-intro" id="quote">
+        <h2>이용요금 계산</h2>
+        <span>데모용 예상 견적</span>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <!-- 01 날짜 구분 -->
+        <section class="card step" aria-labelledby="dayTitle">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2 id="dayTitle">날짜 구분</h2>
+            <span class="step-hint">평일 / 주말</span>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="날짜 구분">
+            <button type="button" class="chip is-active" data-daytype="weekday" role="radio" aria-checked="true">평일</button>
+            <button type="button" class="chip" data-daytype="weekend" role="radio" aria-checked="false">주말</button>
+          </div>
+          <p class="fineprint">평일·주말 구분과 공휴일 요금은 예약 상담 시 확인해 주세요.</p>
+        </section>
+
+        <!-- 02 이용 패키지 -->
+        <section class="card step" aria-labelledby="planTitle">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2 id="planTitle">이용 패키지</h2>
+            <span class="step-hint">1가지 선택</span>
+          </div>
+          <div class="menu-grid" role="radiogroup" aria-labelledby="planTitle">
+            <button type="button" class="menu-opt" data-plan="hourly" role="radio" aria-checked="false">
+              <span class="m-name">일반 예약</span>
+              <span class="m-desc">최소 3시간 · 시간당 요금</span>
+              <span class="m-foot"><span class="m-price">10,000원/시간</span><span class="m-lead">3시간~</span></span>
+            </button>
+            <button type="button" class="menu-opt is-active" data-plan="day" role="radio" aria-checked="true">
+              <span class="m-name">낮 패키지</span>
+              <span class="m-desc">12시 ~ 17시</span>
+              <span class="m-foot"><span class="m-price">45,000원</span><span class="m-lead">5시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="evening" role="radio" aria-checked="false">
+              <span class="m-name">이브닝 패키지</span>
+              <span class="m-desc">19시 ~ 24시</span>
+              <span class="m-foot"><span class="m-price">49,000원</span><span class="m-lead">5시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="longday" role="radio" aria-checked="false">
+              <span class="m-name">롱데이 패키지</span>
+              <span class="m-desc">12시 ~ 23시</span>
+              <span class="m-foot"><span class="m-price">79,000원</span><span class="m-lead">11시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="night" role="radio" aria-checked="false">
+              <span class="m-name">올나이트</span>
+              <span class="m-desc">19시 ~ 익일 11시</span>
+              <span class="m-foot"><span class="m-price">99,000원</span><span class="m-lead">16시간</span></span>
+            </button>
+          </div>
+
+          <div id="hourBox" hidden>
+            <p class="group-label">일반 예약 이용 시간</p>
+            <div class="qty-display">
+              <span id="hourValue">3</span><span class="unit">시간</span>
+              <span class="people" id="hourHint">시간당 10,000원</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" id="hourMinus" aria-label="이용 시간 줄이기">−</button>
+              <button type="button" class="qty-btn" id="hourPlus" aria-label="이용 시간 늘리기">+</button>
+              <span class="qty-note">일반 예약은 최소 3시간부터, 최대 12시간까지 선택할 수 있습니다.</span>
+            </div>
+          </div>
+
+          <p class="fineprint">금액은 네이버 플레이스에 등록된 댐 가격표 기준입니다. 일반 예약은 최소 3시간부터 시간당 요금이 적용됩니다.</p>
+        </section>
+
+        <!-- 03 추가 옵션 -->
+        <section class="card step" aria-labelledby="optionsTitle">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <h2 id="optionsTitle">추가 옵션</h2>
+            <span class="step-hint">여러 개 선택 가능</span>
+          </div>
+          <div class="option-list">
+            <label class="opt">
+              <input type="checkbox" data-opt="pet">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">반려동물 동반</span><span class="opt-desc">네이버 플레이스 편의 안내 · 공개</span></span>
+              <span class="opt-price" style="color:var(--accent)">무료</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="balloon">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">생일·파티 풍선 세팅</span><span class="opt-desc">현장 세팅 요청 · 데모 예상치</span></span>
+              <span class="opt-price">+30,000원</span>
+            </label>
+          </div>
+
+          <p class="group-label" style="margin-top:16px;">추가 인원</p>
+          <div class="unit-list">
+            <div class="unit-row" id="personRow">
+              <div class="unit-text">
+                <span class="unit-name">기본 4인 기준 · 추가 인원</span>
+                <span class="unit-desc">1인당 5,000원 · 데모 예상치</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-person-minus aria-label="추가 인원 줄이기">−</button>
+                <span class="step-count" id="personCount">0</span>
+                <button type="button" class="step-btn" data-person-plus aria-label="추가 인원 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">반려동물 동반은 네이버 플레이스 편의 안내 기준입니다. 추가 인원·풍선 세팅 금액은 공개된 단가가 없어 계산 예시를 위한 <strong>데모용 예상치</strong>이며, 실제 단가표를 주시면 그대로 반영해 드립니다.</p>
+        </section>
+
+        <!-- 04 희망일 -->
+        <section class="card step" aria-labelledby="dateTitle">
+          <div class="step-head">
+            <span class="step-no">04</span>
+            <h2 id="dateTitle">희망일</h2>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="희망일">
+            <button type="button" class="chip" data-date="오늘" role="radio" aria-checked="false">오늘</button>
+            <button type="button" class="chip" data-date="내일" role="radio" aria-checked="false">내일</button>
+            <button type="button" class="chip is-active" data-date="이번 주말" role="radio" aria-checked="true">이번 주말</button>
+            <button type="button" class="chip" data-date="다음 주" role="radio" aria-checked="false">다음 주</button>
+            <button type="button" class="chip" data-date="날짜 협의" role="radio" aria-checked="false">날짜 협의</button>
+          </div>
+          <p class="fineprint">원하는 날짜와 입실 시간을 예약서에 함께 적어 보내주시면 가능 여부를 안내해 드립니다.</p>
+        </section>
+      </form>
+
+      <!-- 결과 -->
+      <section class="result card" id="result" aria-live="polite" aria-labelledby="resultTitle">
+        <p class="eyebrow" id="resultTitle">예상 견적 · 데모</p>
+        <p class="result-amount"><span id="priceTotal">45,000</span><span class="won">원</span></p>
+        <p class="result-meta" id="resultMeta">평일 · 낮 패키지 (12시~17시) · 4인 기준</p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="included">
+          <h3>예약 전 확인</h3>
+          <ul>
+            <li>24시간 연중무휴</li>
+            <li>120인치 빔프로젝터 + 5.1 채널 DTS:X 사운드</li>
+            <li>닌텐도·보드게임 20종·모듈소파</li>
+            <li>주차 가능 (네이버 플레이스 안내)</li>
+            <li>노키즈존 · 반려동물 동반 가능</li>
+            <li>위치: 대구 남구 성당로46길 58 2층</li>
+          </ul>
+        </div>
+
+        <p class="fineprint" id="resultNote">금액은 네이버 플레이스에 등록된 댐 가격표 기준입니다. 추가 인원·풍선 세팅 금액은 데모용 예상치이며, 실제 금액과 예약 가능 여부는 상담 후 확정됩니다.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card faq-card" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+        <p class="lead">예약 전에 가장 많이 궁금해하시는 내용입니다.</p>
+
+        <details class="faq">
+          <summary><span class="q">Q</span><span>예약은 어떻게 하나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">인스타그램 DM(@damm.room)이나 카카오톡 채널, 네이버 예약으로 문의해 주세요. 원하는 날짜와 시간대를 알려주시면 가능 여부를 안내해 드립니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>이용 요금은 어떻게 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">평일은 일반 예약(시간당 10,000원·최소 3시간), 낮 패키지 45,000원, 이브닝 패키지 49,000원, 롱데이 패키지 79,000원, 올나이트 99,000원입니다. 주말은 일반 예약 시간당 15,000원, 낮·이브닝 패키지 각 72,000원, 롱데이 119,000원, 올나이트 139,000원입니다. (네이버 플레이스 가격표 기준)</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>일반 예약은 최소 몇 시간인가요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">일반 예약은 최소 3시간부터입니다. 계산기에서 이용 시간을 3~12시간 사이로 조절해 보실 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>패키지 시간은 어떻게 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">낮 패키지 12시~17시, 이브닝 패키지 19시~24시, 롱데이 패키지 12시~23시, 올나이트 19시~익일 11시입니다. (네이버 플레이스 가격표 기준)</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>공간에는 무엇이 있나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">120인치 빔프로젝터와 5.1 채널 DTS:X 사운드, 닌텐도, 보드게임 20종, 편안한 모듈소파, 채광 좋은 2층 공간이 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>주차와 편의 시설은 어떻게 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">주차, 무선 인터넷, 간편결제, 반려동물 동반, 노키즈존 여부는 네이버 플레이스 편의 안내에서 확인하실 수 있습니다. 자세한 사항은 예약 상담 시 안내해 드립니다.</p>
+        </details>
+        <p class="fineprint">이 페이지의 예상 금액과 일부 옵션 금액은 데모용입니다. 실제 예약 가능 여부와 최종 금액은 인스타그램 DM·카카오톡 채널 상담 후 확정됩니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <span class="foot-brand">파티룸 댐(DAMM)</span>
+      대구 남구 성당로46길 58 2층 (대명동)<br>
+      감성 프라이빗 파티룸 · 공간대여<br>
+      <span class="foot-links">예약·문의: 인스타그램 DM <strong>@damm.room</strong> · 카카오톡 채널 <strong>pf.kakao.com/_vxfNLn</strong> · 전화 <strong>0507-1492-9604</strong></span>
+      <div class="foot-note">이 페이지는 데모용으로 제작된 모바일 홈페이지입니다.</div>
+    </footer>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="sticky-price">
+        <span>예상 견적 · 데모</span>
+        <strong id="stickyPrice">45,000원</strong>
+      </div>
+      <button type="button" class="cta" id="openSummary">예약서 복사·공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- 예약서 요약 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="sheetTitle">예약서 확인</h2>
+    <p class="sheet-sub">아래 내용을 복사해서 인스타그램 DM으로 보내주세요.</p>
+    <pre id="summaryText"></pre>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+      <button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+    <button type="button" class="sheet-close" id="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PLANS = {
+    hourly:  { label: '일반 예약',      time: '최소 3시간',     weekday: 10000, weekend: 15000, hourly: true },
+    day:     { label: '낮 패키지',      time: '12시~17시',      weekday: 45000, weekend: 72000 },
+    evening: { label: '이브닝 패키지',  time: '19시~24시',      weekday: 49000, weekend: 72000 },
+    longday: { label: '롱데이 패키지',  time: '12시~23시',      weekday: 79000, weekend: 119000 },
+    night:   { label: '올나이트',       time: '19시~익일 11시', weekday: 99000, weekend: 139000 }
+  };
+  var DAYS = { weekday: '평일', weekend: '주말' };
+  var ADD_PERSON_PRICE = 5000;
+  var BALLOON_PRICE = 30000;
+  var BASE_PEOPLE = 4;
+  var MIN_HOURS = 3, MAX_HOURS = 12, MAX_PERSONS = 16;
+
+  var state = {
+    daytype: 'weekday',
+    plan: 'day',
+    hours: 3,
+    persons: 0,
+    opts: { pet: false, balloon: false },
+    date: '이번 주말'
+  };
+
+
+  var $ = function (id) { return document.getElementById(id); };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function row(label, note, value, cls) {
+    return '<div class="bd-row' + (cls ? ' ' + cls : '') + '">' +
+      '<span class="bd-label">' + escapeHtml(label) +
+      (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value">' + escapeHtml(value) + '</span></div>';
+  }
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) {
+          resolve(false);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+  function wireSheet(getSummary, shareTitle) {
+    var backdropEl = $('sheetBackdrop');
+    var copyBtn = $('copyBtn');
+    var shareBtn = $('shareBtn');
+    var closeBtn = $('closeSheet');
+    var openBtn = $('openSummary');
+    var summaryTextEl = $('summaryText');
+    var lastFocused = null;
+    function openSheet() {
+      lastFocused = document.activeElement;
+      summaryTextEl.textContent = getSummary();
+      backdropEl.hidden = false;
+      requestAnimationFrame(function () { backdropEl.classList.add('is-open'); });
+      setTimeout(function () { copyBtn.focus(); }, 60);
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSheet() {
+      backdropEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function () { backdropEl.hidden = true; }, 200);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+    openBtn.addEventListener('click', openSheet);
+    closeBtn.addEventListener('click', closeSheet);
+    backdropEl.addEventListener('click', function (e) {
+      if (e.target === backdropEl) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdropEl.hidden) closeSheet();
+    });
+    copyBtn.addEventListener('click', function () {
+      copyText(getSummary()).then(function (ok) {
+        if (ok) {
+          copyBtn.textContent = '복사됨';
+          showToast('예약서가 복사되었습니다.');
+          setTimeout(function () { copyBtn.textContent = '복사하기'; }, 1600);
+        } else {
+          showToast('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.');
+        }
+      });
+    });
+    shareBtn.addEventListener('click', function () {
+      var text = getSummary();
+      if (navigator.share) {
+        navigator.share({ title: shareTitle, text: text }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(text).then(function (ok) {
+            showToast(ok ? '공유 대신 복사되었습니다.' : '공유를 사용할 수 없습니다.');
+          });
+        });
+      } else {
+        copyText(text).then(function (ok) {
+          showToast(ok ? '공유가 지원되지 않아 복사했습니다.' : '공유를 사용할 수 없습니다.');
+        });
+      }
+    });
+  }
+
+
+  var breakdownEl = $('breakdown');
+  var resultMetaEl = $('resultMeta');
+  var priceTotalEl = $('priceTotal');
+  var stickyPriceEl = $('stickyPrice');
+  var hourBox = $('hourBox');
+  var hourValueEl = $('hourValue');
+  var hourHintEl = $('hourHint');
+  var hourMinusBtn = $('hourMinus');
+  var hourPlusBtn = $('hourPlus');
+  var personCountEl = $('personCount');
+
+  function calc() {
+    var plan = PLANS[state.plan];
+    var rate = plan[state.daytype];
+    var planPrice = plan.hourly ? rate * state.hours : rate;
+    var personsTotal = state.persons * ADD_PERSON_PRICE;
+    var balloonTotal = state.opts.balloon ? BALLOON_PRICE : 0;
+    var total = planPrice + personsTotal + balloonTotal;
+    return { plan: plan, rate: rate, planPrice: planPrice, personsTotal: personsTotal, balloonTotal: balloonTotal, total: total };
+  }
+
+  function render() {
+    var c = calc();
+
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-daytype]'), function (b) {
+      var on = b.dataset.daytype === state.daytype;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+      var key = b.dataset.plan;
+      var p = PLANS[key];
+      var on = key === state.plan;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      var priceEl = b.querySelector('.m-price');
+      if (priceEl) priceEl.textContent = won(p[state.daytype]) + (p.hourly ? '원/시간' : '원');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+      input.checked = !!state.opts[input.dataset.opt];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+      var on = b.dataset.date === state.date;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    var isHourly = c.plan.hourly;
+    hourBox.hidden = !isHourly;
+    hourValueEl.textContent = state.hours;
+    hourHintEl.textContent = '시간당 ' + won(c.rate) + '원';
+    hourMinusBtn.disabled = state.hours <= MIN_HOURS;
+    hourPlusBtn.disabled = state.hours >= MAX_HOURS;
+
+    personCountEl.textContent = state.persons;
+    document.querySelector('[data-person-minus]').disabled = state.persons <= 0;
+    document.querySelector('[data-person-plus]').disabled = state.persons >= MAX_PERSONS;
+
+    priceTotalEl.textContent = won(c.total);
+    stickyPriceEl.textContent = won(c.total) + '원';
+
+    var peopleLabel = (BASE_PEOPLE + state.persons) + '인 기준';
+    var planLabel = c.plan.label + (isHourly ? ' ' + state.hours + '시간' : ' (' + c.plan.time + ')');
+    resultMetaEl.textContent = DAYS[state.daytype] + ' · ' + planLabel + ' · ' + peopleLabel;
+
+    var rows = [];
+    if (isHourly) {
+      rows.push(row(c.plan.label + ' · ' + won(c.rate) + '원 × ' + state.hours + '시간', '네이버 플레이스 공개 가격표', won(c.planPrice) + '원'));
+    } else {
+      rows.push(row(c.plan.label + ' (' + c.plan.time + ')', '네이버 플레이스 공개 가격표', won(c.planPrice) + '원'));
+    }
+    if (state.persons > 0) {
+      rows.push(row('추가 인원 ' + state.persons + '명', '기본 4인 초과 · 1인당 5,000원 · 데모 예상치', '+' + won(c.personsTotal) + '원'));
+    }
+    if (state.opts.balloon) {
+      rows.push(row('생일·파티 풍선 세팅', '데모 예상치', '+' + won(BALLOON_PRICE) + '원'));
+    }
+    if (state.opts.pet) {
+      rows.push(row('반려동물 동반', '네이버 플레이스 편의 안내', '가능'));
+    }
+    rows.push(row('합계', '예상 견적 · 데모', won(c.total) + '원', 'total'));
+    breakdownEl.innerHTML = rows.join('');
+
+    $('summaryText').textContent = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    c = c || calc();
+    var optNames = [];
+    if (state.opts.pet) optNames.push('반려동물 동반');
+    if (state.opts.balloon) optNames.push('생일·파티 풍선 세팅');
+    if (state.persons > 0) optNames.push('추가 인원 ' + state.persons + '명');
+    var planLabel = c.plan.label + (c.plan.hourly ? ' ' + state.hours + '시간' : ' (' + c.plan.time + ')');
+    var details = [planLabel + ' ' + won(c.planPrice) + '원'];
+    if (state.persons > 0) details.push('추가 인원 ' + state.persons + '명 ' + won(c.personsTotal) + '원');
+    if (state.opts.balloon) details.push('생일·파티 풍선 세팅 ' + won(BALLOON_PRICE) + '원');
+    if (state.opts.pet) details.push('반려동물 동반 무료');
+    var lines = [
+      '[파티룸 댐(DAMM) 예약서]',
+      '· 날짜 구분: ' + DAYS[state.daytype],
+      '· 이용 패키지: ' + planLabel + ' (' + won(c.planPrice) + '원)',
+      '· 이용 인원: ' + (BASE_PEOPLE + state.persons) + '인 (기본 4인' + (state.persons > 0 ? ' + 추가 ' + state.persons + '명' : '') + ')',
+      '· 희망일: ' + state.date,
+      '· 추가 옵션: ' + (optNames.length ? optNames.join(', ') : '없음'),
+      '· 예상 금액: ' + won(c.total) + '원',
+      '· 구성 내역: ' + details.join(' / '),
+      '※ 데모용 예상 견적입니다. 실제 금액과 예약 가능 여부는 상담 후 확정됩니다.'
+    ];
+    return lines.join('\n');
+  }
+
+  /* events */
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-daytype]'), function (b) {
+    b.addEventListener('click', function () { state.daytype = b.dataset.daytype; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+    b.addEventListener('click', function () { state.plan = b.dataset.plan; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+    input.addEventListener('change', function () { state.opts[input.dataset.opt] = input.checked; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+    b.addEventListener('click', function () { state.date = b.dataset.date; render(); });
+  });
+  hourMinusBtn.addEventListener('click', function () {
+    if (state.hours > MIN_HOURS) { state.hours -= 1; render(); }
+  });
+  hourPlusBtn.addEventListener('click', function () {
+    if (state.hours < MAX_HOURS) { state.hours += 1; render(); }
+  });
+  document.querySelector('[data-person-minus]').addEventListener('click', function () {
+    if (state.persons > 0) { state.persons -= 1; render(); }
+  });
+  document.querySelector('[data-person-plus]').addEventListener('click', function () {
+    if (state.persons < MAX_PERSONS) { state.persons += 1; render(); }
+  });
+
+  wireSheet(function () { return buildSummary(); }, '파티룸 댐(DAMM) 예약서');
+
+  render();
+})();
+</script>
+
+</body>
+</html>

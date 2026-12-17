@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>오프인 · 대구 수성구 프라이빗 파티룸 · 공간대여 견적</title>
+<meta name="description" content="대구 수성구 두산동, 수성못역 5분 거리의 프라이빗 대여공간 오프인. 3시간 50,000원부터 22시간 180,000원까지 이용 시간을 고르시면 예상 금액을 바로 확인할 수 있습니다.">
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --surface:#FFFFFF;
+    --ink:#1D1D1F;
+    --muted:#6E6E73;
+    --subtle:#86868B;
+    --line:#E5E5EA;
+    --divider:#F0F0F2;
+    --accent:#0071E3;
+    --accent-dark:#0062C4;
+    --accent-soft:#EAF3FE;
+    --warn:#B25000;
+    --warn-bg:#FFF4E5;
+    --fill:#F5F5F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI","Noto Sans CJK KR","Liberation Sans",Arial,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font:inherit; color:inherit; letter-spacing:inherit;}
+  a{color:inherit;}
+  .page{min-height:100vh; display:flex; justify-content:center; padding:0;}
+  .app{
+    width:100%;
+    max-width:430px;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  @media (min-width:560px){
+    .page{padding:32px 16px 0;}
+    .app{
+      min-height:calc(100vh - 32px);
+      border:1px solid var(--line);
+      border-bottom:none;
+      border-radius:32px 32px 0 0;
+      overflow:clip;
+      box-shadow:0 24px 60px rgba(0,0,0,.06);
+    }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:24px 24px 0;
+  }
+  .brand-wrap{display:flex; flex-direction:column; line-height:1.2;}
+  .brand-name{font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--ink);}
+  .brand-en{font-size:10.5px; font-weight:600; letter-spacing:.08em; color:var(--subtle); margin-top:3px;}
+  .topbar-tag{
+    flex:0 0 auto; font-size:11px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- quick nav ---------- */
+  .quicknav{
+    display:flex; gap:8px; padding:16px 24px 0; overflow-x:auto; scrollbar-width:none;
+  }
+  .quicknav::-webkit-scrollbar{display:none;}
+  .quicknav a{
+    flex:0 0 auto; text-decoration:none; font-size:12.5px; font-weight:600; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 13px;
+    white-space:nowrap;
+  }
+  .quicknav a:first-child{color:var(--accent); border-color:#CFE4FA; background:var(--accent-soft);}
+
+  main{padding:0 16px 24px; flex:1;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 8px 22px;}
+  .hero-eyebrow{
+    display:inline-block; margin:0 0 12px; font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:5px 10px; letter-spacing:-.005em;
+  }
+  .hero h1{
+    margin:0; font-size:29px; line-height:1.28; font-weight:700;
+    letter-spacing:-.045em; word-break:keep-all; color:var(--ink);
+  }
+  .hero-sub{
+    margin:12px 0 0; font-size:15px; color:var(--muted); line-height:1.6;
+    word-break:keep-all; letter-spacing:-.01em;
+  }
+  .hero-meta{
+    margin:14px 0 0; font-size:12.5px; color:var(--subtle); line-height:1.6; word-break:keep-all;
+  }
+  .hero-actions{display:flex; gap:8px; margin-top:18px; flex-wrap:wrap;}
+  .hero-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    text-decoration:none; border-radius:999px; padding:11px 17px; font-size:13.5px; font-weight:600;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  }
+  .hero-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .hero-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .badge-row{display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 22px;}
+  .badge{
+    font-size:11.5px; font-weight:600; color:var(--muted); background:var(--surface);
+    border:1px solid var(--line); border-radius:999px; padding:6px 10px; letter-spacing:-.01em;
+  }
+
+  /* ---------- cards / sections ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .section-card h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .section-card > p.lead{margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.65; word-break:keep-all;}
+
+  .strength-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; margin-top:18px;}
+  .strength{padding-top:14px; border-top:1px solid var(--divider);}
+  .strength .no{
+    display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; margin-bottom:7px;
+  }
+  .strength strong{display:block; font-size:13.5px; font-weight:600; letter-spacing:-.02em; line-height:1.4; word-break:keep-all;}
+  .strength span{display:block; font-size:12px; color:var(--muted); line-height:1.55; margin-top:4px; word-break:keep-all;}
+  .case-line{margin-top:16px; padding-top:14px; border-top:1px solid var(--divider);}
+  .case-line h3{margin:0 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .case-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .case-chips span{
+    font-size:11.5px; color:var(--muted); background:var(--fill); border-radius:8px; padding:5px 9px;
+    line-height:1.35; word-break:keep-all;
+  }
+
+  .quote-intro{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:26px 8px 12px;}
+  .quote-intro h2{margin:0; font-size:22px; font-weight:700; letter-spacing:-.035em;}
+  .quote-intro span{font-size:11.5px; color:var(--subtle); white-space:nowrap;}
+
+  .step-head{display:flex; align-items:baseline; gap:8px; margin-bottom:14px;}
+  .step-no{font-size:13px; font-weight:600; color:var(--subtle); font-variant-numeric:tabular-nums;}
+  .step-head h2{margin:0; font-size:17px; font-weight:600; letter-spacing:-.025em;}
+  .step-hint{margin-left:auto; font-size:12px; color:var(--subtle); font-weight:400; text-align:right;}
+
+  .group-label{margin:14px 0 8px; font-size:11.5px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .group-label:first-of-type{margin-top:0;}
+
+  /* menu cards */
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .menu-opt{
+    text-align:left; background:var(--fill); border:1.5px solid transparent;
+    border-radius:14px; padding:13px 13px 12px; cursor:pointer; position:relative;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+    display:flex; flex-direction:column; min-height:112px;
+  }
+  .menu-opt:hover{border-color:#D2D2D7;}
+  .menu-opt:active{transform:scale(.985);}
+  .menu-opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .menu-opt .m-name{display:block; font-size:14px; font-weight:600; letter-spacing:-.025em; color:var(--ink); line-height:1.35; word-break:keep-all;}
+  .menu-opt .m-desc{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45; word-break:keep-all; flex:1;}
+  .menu-opt .m-foot{display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:9px;}
+  .menu-opt .m-price{font-size:14.5px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .menu-opt .m-lead{font-size:10.5px; font-weight:500; color:var(--subtle); white-space:nowrap;}
+  .menu-opt.is-active{background:var(--accent); border-color:var(--accent);}
+  .menu-opt.is-active .m-name,.menu-opt.is-active .m-price{color:#fff;}
+  .menu-opt.is-active .m-desc,.menu-opt.is-active .m-lead{color:rgba(255,255,255,.8);}
+
+  /* quantity stepper */
+  .qty-display{display:flex; align-items:baseline; gap:4px; margin:0 0 2px;}
+  #qtyValue{font-size:42px; font-weight:700; letter-spacing:-.04em; line-height:1.05; font-variant-numeric:tabular-nums;}
+  .qty-display .unit{font-size:17px; font-weight:500; margin-right:6px;}
+  .qty-display .people{font-size:12.5px; color:var(--subtle);}
+  .qty-controls{display:flex; align-items:center; gap:12px; margin:10px 0 12px;}
+  .qty-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:22px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .qty-btn:hover{background:#E8E8ED;}
+  .qty-btn:active{transform:scale(.94);}
+  .qty-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .qty-btn:disabled{opacity:.32; cursor:default; transform:none;}
+  .qty-controls .qty-note{font-size:12px; color:var(--muted); line-height:1.45; word-break:keep-all;}
+  .presets{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;}
+  .preset{
+    border:1px solid var(--line); background:var(--fill); border-radius:10px;
+    padding:9px 0; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, color .15s ease; font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{border-color:#D2D2D7;}
+  .preset:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset.is-active{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+  /* checkbox list */
+  .option-list{display:flex; flex-direction:column;}
+  .opt{display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line); cursor:pointer; position:relative;}
+  .opt:first-child{border-top:none; padding-top:2px;}
+  .opt:last-child{padding-bottom:2px;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt-box{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid #C7C7CC; background:#fff; position:relative;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent);}
+  .opt input:checked + .opt-box::after{
+    content:""; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.3l2.7 2.7 5.7-6' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  .opt input:focus-visible + .opt-box{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt-text{flex:1; min-width:0;}
+  .opt-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; color:var(--ink); line-height:1.4;}
+  .opt-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; word-break:keep-all;}
+  .opt-price{font-size:13px; font-weight:500; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+
+  /* extra menu rows with stepper */
+  .unit-row{display:flex; align-items:center; gap:10px; padding:13px 0; border-top:1px solid var(--line);}
+  .unit-row:first-child{border-top:none; padding-top:2px;}
+  .unit-row:last-child{padding-bottom:2px;}
+  .unit-text{flex:1; min-width:0;}
+  .unit-name{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.015em; line-height:1.4;}
+  .unit-desc{display:block; font-size:12px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .unit-row.is-on .unit-name{font-weight:600;}
+  .unit-row.is-on .unit-desc{color:var(--accent);}
+  .stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto;}
+  .step-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--fill);
+    font-size:18px; font-weight:500; line-height:1; display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .step-btn:hover{background:#E8E8ED;}
+  .step-btn:active{transform:scale(.94);}
+  .step-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .step-btn:disabled{opacity:.35; cursor:default; transform:none;}
+  .step-count{width:28px; text-align:center; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums;}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    border:1.5px solid transparent; background:var(--fill); border-radius:999px;
+    padding:9px 14px; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{border-color:#D2D2D7;}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .chip.is-active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .chip small{font-size:11px; font-weight:400; opacity:.75; margin-left:2px;}
+
+  .fineprint{margin:12px 0 0; font-size:12px; color:var(--subtle); line-height:1.55; word-break:keep-all;}
+  .warn{
+    margin:12px 0 0; padding:11px 13px; border-radius:12px; background:var(--warn-bg); color:var(--warn);
+    font-size:12.5px; font-weight:500; line-height:1.5; word-break:keep-all;
+  }
+  .warn[hidden]{display:none;}
+
+  /* ---------- result ---------- */
+  .result{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    scroll-margin-top:16px;
+  }
+  .eyebrow{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .result-amount{
+    margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px;
+    font-size:38px; font-weight:700; letter-spacing:-.045em; line-height:1.15;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+  }
+  .result-amount .won{font-size:19px; font-weight:500; color:var(--muted); margin-left:2px;}
+  .result-meta{margin:8px 0 0; font-size:13px; color:var(--muted); font-weight:400; word-break:keep-all;}
+
+  .breakdown{margin-top:20px; padding-top:2px; border-top:1px solid var(--line);}
+  .bd-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; font-size:14px;}
+  .bd-row + .bd-row{border-top:1px solid var(--divider);}
+  .bd-label{color:var(--ink); line-height:1.45;}
+  .bd-label small{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+  .bd-value{font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .bd-value.free{color:var(--accent);}
+  .bd-row.total{border-top:1px solid var(--line); margin-top:2px; padding-top:14px;}
+  .bd-row.total .bd-label{font-weight:600;}
+  .bd-row.total .bd-value{font-size:15px; font-weight:600;}
+
+  .included{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .included h3{margin:0 0 10px; font-size:12px; font-weight:600; color:var(--subtle); letter-spacing:.02em;}
+  .included ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;}
+  .included li{position:relative; padding-left:14px; font-size:12.5px; line-height:1.45; color:var(--muted); word-break:keep-all;}
+  .included li::before{content:"·"; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700;}
+  .result .fineprint{border-top:1px solid var(--line); padding-top:14px; margin-top:16px; color:var(--subtle);}
+
+  /* ---------- FAQ ---------- */
+  .faq-card{padding:8px 20px 8px;}
+  .faq-card > h2{padding:14px 0 6px; margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em;}
+  .faq-card > p.lead{margin:0 0 6px; font-size:13px; color:var(--muted); line-height:1.6; word-break:keep-all;}
+  .faq{border-top:1px solid var(--divider);}
+  .faq:first-of-type{border-top:none;}
+  .faq summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:15px 0; font-size:14.5px; font-weight:600; letter-spacing:-.02em; line-height:1.45; word-break:keep-all;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .q{flex:0 0 auto; font-size:13px; font-weight:700; color:var(--accent); line-height:1.55;}
+  .faq summary .plus{
+    margin-left:auto; flex:0 0 auto; width:18px; height:18px; position:relative; margin-top:3px;
+  }
+  .faq summary .plus::before,.faq summary .plus::after{
+    content:""; position:absolute; background:#C7C7CC; border-radius:2px; transition:transform .18s ease, background .18s ease;
+  }
+  .faq summary .plus::before{left:0; top:8px; width:18px; height:2px;}
+  .faq summary .plus::after{left:8px; top:0; width:2px; height:18px;}
+  .faq[open] summary .plus::after{transform:rotate(90deg); opacity:0;}
+  .faq[open] summary .plus::before{background:var(--accent);}
+  .faq summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px;}
+  .faq .a{margin:-4px 0 0; padding:0 26px 16px 22px; font-size:13.5px; color:var(--muted); line-height:1.7; word-break:keep-all;}
+
+  /* ---------- footer ---------- */
+  .footer{padding:8px 24px 28px; text-align:center; font-size:12px; color:var(--subtle); line-height:1.75; word-break:keep-all;}
+  .footer strong{color:var(--muted); font-weight:600;}
+  .footer .foot-brand{display:block; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:4px;}
+  .footer .foot-links{margin-top:8px; color:var(--muted);}
+  .footer .foot-note{margin-top:10px; font-size:11px; color:var(--subtle);}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-bar{
+    position:sticky; bottom:0; z-index:30;
+    display:flex; align-items:center; gap:12px;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.88);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  }
+  @media (min-width:560px){.sticky-bar{border-radius:0 0 32px 32px;}}
+  .sticky-price{flex:1; min-width:0; line-height:1.25;}
+  .sticky-price span{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sticky-price strong{display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .cta{
+    flex:0 0 auto; border:none; cursor:pointer; background:var(--accent); color:#fff;
+    border-radius:999px; padding:12px 18px; min-height:46px; font-size:14px; font-weight:600;
+    letter-spacing:-.01em; white-space:nowrap; transition:background .15s ease, transform .1s ease;
+  }
+  .cta:hover{background:var(--accent-dark);}
+  .cta:active{transform:scale(.98);}
+  .cta:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px;}
+
+  /* ---------- summary sheet ---------- */
+  .sheet-backdrop{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.36); display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .2s ease;}
+  .sheet-backdrop[hidden]{display:none;}
+  .sheet-backdrop.is-open{opacity:1;}
+  .sheet{
+    width:100%; max-width:430px; background:#fff; border-radius:24px 24px 0 0;
+    padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.16);
+    transform:translateY(18px); transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .sheet-backdrop.is-open .sheet{transform:translateY(0);}
+  .sheet-grip{width:36px; height:4px; border-radius:999px; background:#D2D2D7; margin:2px auto 16px;}
+  .sheet h2{margin:0; font-size:20px; font-weight:700; letter-spacing:-.03em;}
+  .sheet-sub{margin:6px 0 14px; font-size:13px; color:var(--muted); line-height:1.5; word-break:keep-all;}
+  #summaryText{
+    margin:0; padding:14px 16px; background:var(--bg); border:none; border-radius:14px;
+    font-family:inherit; font-size:13px; line-height:1.66; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; max-height:40vh; overflow-y:auto;
+  }
+  .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .btn{border-radius:999px; padding:14px 10px; font-size:15px; font-weight:600; cursor:pointer; transition:background .15s ease; border:none;}
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .btn.ghost{background:var(--bg); color:var(--ink);}
+  .btn.ghost:hover{background:#E8E8ED;}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .sheet-close{display:block; width:100%; margin-top:6px; padding:12px 0; background:none; border:none; font-size:15px; font-weight:500; color:var(--accent); cursor:pointer;}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:104px; transform:translate(-50%, 8px); z-index:80; pointer-events:none;
+    background:rgba(29,29,31,.92); color:#fff; font-size:13px; font-weight:500; padding:10px 18px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.16); opacity:0; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 48px); text-align:center;
+  }
+  .toast.is-show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:360px){
+    .hero h1{font-size:26px;}
+    .result-amount{font-size:32px;}
+    .cta{padding:12px 14px; font-size:13px;}
+    .sticky-price strong{font-size:17px;}
+    .included ul{grid-template-columns:1fr;}
+    .strength-grid{grid-template-columns:1fr;}
+    .menu-opt{min-height:104px; padding:12px 11px 11px;}
+    .menu-opt .m-name{font-size:13.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand-wrap">
+        <strong class="brand-name">오프인</strong>
+        <span class="brand-en">OFFIN · DAEGU</span>
+      </div>
+      <span class="topbar-tag">1일 1예약</span>
+    </header>
+
+    <nav class="quicknav" aria-label="페이지 바로가기">
+      <a href="#about">오프인 소개</a>
+      <a href="#quote">이용요금 계산</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">예약·문의</a>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="hero-eyebrow">대구 수성구 · 수성못역 5분 · 프라이빗 대여공간</p>
+        <h1>원하는 시간만큼,<br>우리끼리 쓰는 공간.</h1>
+        <p class="hero-sub">수성못 인근 두산동의 프라이빗 파티룸·데이트룸 오프인입니다. 3시간부터 22시간까지, 원하는 이용 시간을 고르시면 예상 금액을 바로 계산해 드립니다.</p>
+        <p class="hero-meta">1일 1예약 · 24시간 연중무휴 · 입실 1시간 전 출입 비번 안내</p>
+        <div class="hero-actions">
+          <a class="hero-btn primary" href="#quote">이용 시간 고르고 계산하기</a>
+          <a class="hero-btn" href="#faq">이용 안내 보기</a>
+        </div>
+      </section>
+
+      <div class="badge-row" aria-label="오프인 특징">
+        <span class="badge">수성못역 도보 5분</span>
+        <span class="badge">1일 1예약</span>
+        <span class="badge">24시간 연중무휴</span>
+        <span class="badge">3시간 50,000원~</span>
+      </div>
+
+      <!-- About -->
+      <section class="card section-card" id="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">수성못 근처, 하루 한 팀만 예약받는 프라이빗 공간</h2>
+        <p class="lead">오프인은 대구 수성구 무학로23길 89, 201호(두산동)에 있는 대여공간입니다. 수성못역 1번 출구에서 도보로 5분 거리라 데이트, 생일파티, 친구 모임, 촬영까지 다양한 시간을 보내기 좋습니다. 하루 한 예약만 받아 다른 팀과 겹치지 않습니다.</p>
+
+        <div class="strength-grid">
+          <div class="strength">
+            <span class="no">01</span>
+            <strong>1일 1예약</strong>
+            <span>하루 한 팀만 예약을 받아 원하는 시간대에 온전히 쓸 수 있습니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">02</span>
+            <strong>3시간부터 22시간까지</strong>
+            <span>짧은 모임부터 올나이트·장시간 이용까지 시간에 맞춰 고릅니다.</span>
+          </div>
+          <div class="strength">
+            <span class="no">03</span>
+            <strong>수성못역 도보 5분</strong>
+            <span>대구 수성구 무학로23길 89, 201호. 수성못역 1번 출구 383m.</span>
+          </div>
+          <div class="strength">
+            <span class="no">04</span>
+            <strong>24시간 연중무휴</strong>
+            <span>입실 시간을 기준으로 이용하고, 출입 비번은 입실 1시간 전에 안내합니다.</span>
+          </div>
+        </div>
+
+        <div class="case-line">
+          <h3>이런 시간에 이용합니다</h3>
+          <div class="case-chips">
+            <span>생일파티</span>
+            <span>데이트</span>
+            <span>친구 모임</span>
+            <span>촬영</span>
+            <span>브라이덜샤워</span>
+            <span>소규모 파티</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <div class="quote-intro" id="quote">
+        <h2>이용요금 계산</h2>
+        <span>데모용 예상 견적</span>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <!-- 01 이용 시간 -->
+        <section class="card step" aria-labelledby="planTitle">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <h2 id="planTitle">이용 시간</h2>
+            <span class="step-hint">1가지 선택</span>
+          </div>
+          <div class="menu-grid" role="radiogroup" aria-labelledby="planTitle">
+            <button type="button" class="menu-opt is-active" data-plan="h3" role="radio" aria-checked="true">
+              <span class="m-name">3시간</span>
+              <span class="m-desc">짧게 쓰는 기본 이용</span>
+              <span class="m-foot"><span class="m-price">50,000원</span><span class="m-lead">3시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="h6" role="radio" aria-checked="false">
+              <span class="m-name">6시간</span>
+              <span class="m-desc">반나절 모임·촬영</span>
+              <span class="m-foot"><span class="m-price">80,000원</span><span class="m-lead">6시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="h9" role="radio" aria-checked="false">
+              <span class="m-name">9시간</span>
+              <span class="m-desc">여유 있는 하루 이용</span>
+              <span class="m-foot"><span class="m-price">100,000원</span><span class="m-lead">9시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="h12" role="radio" aria-checked="false">
+              <span class="m-name">12시간</span>
+              <span class="m-desc">하루 종일 이용</span>
+              <span class="m-foot"><span class="m-price">120,000원</span><span class="m-lead">12시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="h18" role="radio" aria-checked="false">
+              <span class="m-name">18시간</span>
+              <span class="m-desc">저녁부터 다음 날까지</span>
+              <span class="m-foot"><span class="m-price">150,000원</span><span class="m-lead">18시간</span></span>
+            </button>
+            <button type="button" class="menu-opt" data-plan="h22" role="radio" aria-checked="false">
+              <span class="m-name">22시간</span>
+              <span class="m-desc">장시간·숙박형 이용</span>
+              <span class="m-foot"><span class="m-price">180,000원</span><span class="m-lead">22시간</span></span>
+            </button>
+          </div>
+          <p class="fineprint">이용 요금은 오프인이 네이버 플레이스·당근에 공개한 가격표(3시간 50,000원 ~ 22시간 180,000원) 기준입니다. 입실 시간을 기준으로 계산합니다.</p>
+        </section>
+
+        <!-- 02 이용 인원 · 희망일 -->
+        <section class="card step" aria-labelledby="whenTitle">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <h2 id="whenTitle">이용 인원 · 희망일</h2>
+          </div>
+          <p class="group-label">이용 인원</p>
+          <div class="chips" role="radiogroup" aria-label="이용 인원">
+            <button type="button" class="chip is-active" data-people="2인" role="radio" aria-checked="true">2인</button>
+            <button type="button" class="chip" data-people="3~4인" role="radio" aria-checked="false">3~4인</button>
+            <button type="button" class="chip" data-people="5~6인" role="radio" aria-checked="false">5~6인</button>
+            <button type="button" class="chip" data-people="7인 이상" role="radio" aria-checked="false">7인 이상</button>
+          </div>
+          <p class="group-label" style="margin-top:18px;">희망일</p>
+          <div class="chips" role="radiogroup" aria-label="희망일">
+            <button type="button" class="chip" data-date="오늘" role="radio" aria-checked="false">오늘</button>
+            <button type="button" class="chip is-active" data-date="내일" role="radio" aria-checked="true">내일</button>
+            <button type="button" class="chip" data-date="이번 주" role="radio" aria-checked="false">이번 주</button>
+            <button type="button" class="chip" data-date="주말" role="radio" aria-checked="false">주말</button>
+            <button type="button" class="chip" data-date="날짜 협의" role="radio" aria-checked="false">날짜 협의</button>
+          </div>
+          <p class="fineprint">인원과 희망일은 예약서에 함께 적혀 상담에 도움이 됩니다. 추가 인원 요금은 공개된 기준이 없어 데모에서는 계산하지 않습니다.</p>
+        </section>
+
+        <!-- 03 추가 옵션 -->
+        <section class="card step" aria-labelledby="optionsTitle">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <h2 id="optionsTitle">추가 옵션</h2>
+            <span class="step-hint">여러 개 선택 가능</span>
+          </div>
+          <div class="option-list">
+            <label class="opt">
+              <input type="checkbox" data-opt="revisit">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">재방문 할인</span><span class="opt-desc">오픈기념 재방문 시 만 원 할인 (공개 안내)</span></span>
+              <span class="opt-price">−10,000원</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="balloon">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">생일·파티 풍선 세팅</span><span class="opt-desc">현장 세팅 요청 · 데모 예상치</span></span>
+              <span class="opt-price">+30,000원</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" data-opt="light">
+              <span class="opt-box" aria-hidden="true"></span>
+              <span class="opt-text"><span class="opt-name">촬영 조명·삼각대 대여</span><span class="opt-desc">데모 예상치</span></span>
+              <span class="opt-price">+10,000원</span>
+            </label>
+          </div>
+          <p class="fineprint">재방문 할인은 오프인이 공개한 안내 기준입니다. 풍선 세팅·촬영 조명 금액은 공개된 단가가 없어 계산 예시를 위한 <strong>데모용 예상치</strong>이며, 실제 단가표를 주시면 그대로 교체해 드립니다.</p>
+        </section>
+      </form>
+
+      <!-- 결과 -->
+      <section class="result card" id="result" aria-live="polite" aria-labelledby="resultTitle">
+        <p class="eyebrow" id="resultTitle">예상 견적 · 데모</p>
+        <p class="result-amount"><span id="priceTotal">50,000</span><span class="won">원</span></p>
+        <p class="result-meta" id="resultMeta">3시간 · 2인 · 내일</p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="included">
+          <h3>예약 전 확인</h3>
+          <ul>
+            <li>1일 1예약 · 원하는 시간대 이용</li>
+            <li>입실 1시간 전 출입 비번 안내</li>
+            <li>24시간 연중무휴</li>
+            <li>수성못역 1번 출구 도보 5분</li>
+            <li>위치: 대구 수성구 무학로23길 89 201호</li>
+            <li>반려동물 동반 가능 (네이버 플레이스 안내)</li>
+          </ul>
+        </div>
+
+        <p class="fineprint" id="resultNote">이용 요금은 오프인이 공개한 가격표 기준입니다. 풍선 세팅·촬영 조명 금액은 공개된 단가가 없어 데모용 예상치로 계산하며, 실제 단가표를 주시면 그대로 반영해 드립니다. 실제 예약 가능 여부와 최종 금액은 상담 후 확정됩니다.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card faq-card" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+        <p class="lead">예약 전에 가장 많이 궁금해하시는 내용입니다.</p>
+
+        <details class="faq">
+          <summary><span class="q">Q</span><span>예약은 어떻게 하나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">인스타그램 DM(@offin_daegu)이나 전화, 네이버 예약으로 문의해 주시면 됩니다. 하루 한 예약만 받기 때문에 원하는 날짜와 시간을 먼저 알려주세요.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>이용 시간은 어떻게 고르나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">3시간(50,000원), 6시간(80,000원), 9시간(100,000원), 12시간(120,000원), 18시간(150,000원), 22시간(180,000원) 중에서 고르시면 됩니다. 입실 시간을 기준으로 이용합니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>입실은 어떻게 하나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">예약 확인 후 입실 1시간 전에 출입 비번을 안내해 드립니다. 24시간 연중무휴로 운영합니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>어디에 있나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">대구 수성구 무학로23길 89, 201호(두산동)입니다. 수성못역 1번 출구에서 도보로 약 5분, TBC 뒷골목 쪽에 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>재방문 할인이 있나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">오픈기념으로 재방문하시면 10,000원 할인이 있습니다. 계산기에서 '재방문 할인'을 체크하시면 적용됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span><span>주차는 되나요?</span><span class="plus" aria-hidden="true"></span></summary>
+          <p class="a">주차와 편의 시설은 네이버 플레이스 편의 안내에서 확인하실 수 있습니다. 자세한 주차 위치는 예약 상담 시 안내해 드립니다.</p>
+        </details>
+        <p class="fineprint">이 페이지의 예상 금액과 일부 옵션 금액은 데모용입니다. 실제 예약 가능 여부와 최종 금액은 인스타그램 DM·전화 상담 후 확정됩니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <span class="foot-brand">오프인</span>
+      대구 수성구 무학로23길 89 201호 (두산동)<br>
+      프라이빗 파티룸 · 데이트룸 · 공간대여<br>
+      <span class="foot-links">예약·문의: 인스타그램 DM <strong>@offin_daegu</strong> · 전화 <strong>0507-1323-4417</strong></span>
+      <div class="foot-note">이 페이지는 데모용으로 제작된 모바일 홈페이지입니다.</div>
+    </footer>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="sticky-price">
+        <span>예상 견적 · 데모</span>
+        <strong id="stickyPrice">50,000원</strong>
+      </div>
+      <button type="button" class="cta" id="openSummary">예약서 복사·공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- 예약서 요약 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="sheetTitle">예약서 확인</h2>
+    <p class="sheet-sub">아래 내용을 복사해서 인스타그램 DM으로 보내주세요.</p>
+    <pre id="summaryText"></pre>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+      <button type="button" class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+    <button type="button" class="sheet-close" id="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PLANS = {
+    h3:  { label: '3시간',  price: 50000 },
+    h6:  { label: '6시간',  price: 80000 },
+    h9:  { label: '9시간',  price: 100000 },
+    h12: { label: '12시간', price: 120000 },
+    h18: { label: '18시간', price: 150000 },
+    h22: { label: '22시간', price: 180000 }
+  };
+  var OPTS = {
+    revisit: { label: '재방문 할인', price: -10000, note: '공개 안내 기준' },
+    balloon: { label: '생일·파티 풍선 세팅', price: 30000, note: '데모 예상치' },
+    light:   { label: '촬영 조명·삼각대 대여', price: 10000, note: '데모 예상치' }
+  };
+
+  var state = {
+    plan: 'h3',
+    people: '2인',
+    date: '내일',
+    opts: { revisit: false, balloon: false, light: false }
+  };
+
+
+  var $ = function (id) { return document.getElementById(id); };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function row(label, note, value, cls) {
+    return '<div class="bd-row' + (cls ? ' ' + cls : '') + '">' +
+      '<span class="bd-label">' + escapeHtml(label) +
+      (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</span>' +
+      '<span class="bd-value">' + escapeHtml(value) + '</span></div>';
+  }
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-1000px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) {
+          resolve(false);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+  function wireSheet(getSummary, shareTitle) {
+    var backdropEl = $('sheetBackdrop');
+    var copyBtn = $('copyBtn');
+    var shareBtn = $('shareBtn');
+    var closeBtn = $('closeSheet');
+    var openBtn = $('openSummary');
+    var summaryTextEl = $('summaryText');
+    var lastFocused = null;
+    function openSheet() {
+      lastFocused = document.activeElement;
+      summaryTextEl.textContent = getSummary();
+      backdropEl.hidden = false;
+      requestAnimationFrame(function () { backdropEl.classList.add('is-open'); });
+      setTimeout(function () { copyBtn.focus(); }, 60);
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSheet() {
+      backdropEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function () { backdropEl.hidden = true; }, 200);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+    openBtn.addEventListener('click', openSheet);
+    closeBtn.addEventListener('click', closeSheet);
+    backdropEl.addEventListener('click', function (e) {
+      if (e.target === backdropEl) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdropEl.hidden) closeSheet();
+    });
+    copyBtn.addEventListener('click', function () {
+      copyText(getSummary()).then(function (ok) {
+        if (ok) {
+          copyBtn.textContent = '복사됨';
+          showToast('예약서가 복사되었습니다.');
+          setTimeout(function () { copyBtn.textContent = '복사하기'; }, 1600);
+        } else {
+          showToast('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.');
+        }
+      });
+    });
+    shareBtn.addEventListener('click', function () {
+      var text = getSummary();
+      if (navigator.share) {
+        navigator.share({ title: shareTitle, text: text }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(text).then(function (ok) {
+            showToast(ok ? '공유 대신 복사되었습니다.' : '공유를 사용할 수 없습니다.');
+          });
+        });
+      } else {
+        copyText(text).then(function (ok) {
+          showToast(ok ? '공유가 지원되지 않아 복사했습니다.' : '공유를 사용할 수 없습니다.');
+        });
+      }
+    });
+  }
+
+
+  var breakdownEl = $('breakdown');
+  var resultMetaEl = $('resultMeta');
+  var priceTotalEl = $('priceTotal');
+  var stickyPriceEl = $('stickyPrice');
+
+  function calc() {
+    var plan = PLANS[state.plan];
+    var keys = Object.keys(OPTS).filter(function (k) { return state.opts[k]; });
+    var optTotal = keys.reduce(function (s, k) { return s + OPTS[k].price; }, 0);
+    var total = Math.max(0, plan.price + optTotal);
+    return { plan: plan, keys: keys, optTotal: optTotal, total: total };
+  }
+
+  function render() {
+    var c = calc();
+
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+      var on = b.dataset.plan === state.plan;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+      input.checked = !!state.opts[input.dataset.opt];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-people]'), function (b) {
+      var on = b.dataset.people === state.people;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+      var on = b.dataset.date === state.date;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    priceTotalEl.textContent = won(c.total);
+    stickyPriceEl.textContent = won(c.total) + '원';
+    resultMetaEl.textContent = c.plan.label + ' · ' + state.people + ' · ' + state.date;
+
+    var rows = [];
+    rows.push(row(c.plan.label + ' 이용', '공개 가격표 기준', won(c.plan.price) + '원'));
+    c.keys.forEach(function (k) {
+      var p = OPTS[k].price;
+      rows.push(row(OPTS[k].label, OPTS[k].note, (p < 0 ? '−' : '+') + won(Math.abs(p)) + '원'));
+    });
+    if (!c.keys.length) rows.push(row('추가 옵션', '선택 없음', '0원'));
+    rows.push(row('합계', '예상 견적 · 데모', won(c.total) + '원', 'total'));
+    breakdownEl.innerHTML = rows.join('');
+
+    $('summaryText').textContent = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    c = c || calc();
+    var optNames = c.keys.map(function (k) { return OPTS[k].label; });
+    var details = [c.plan.label + ' ' + won(c.plan.price) + '원'];
+    c.keys.forEach(function (k) {
+      var p = OPTS[k].price;
+      details.push(OPTS[k].label + ' ' + (p < 0 ? '-' : '') + won(Math.abs(p)) + '원');
+    });
+    var lines = [
+      '[오프인 이용 예약서]',
+      '· 이용 시간: ' + c.plan.label + ' (' + won(c.plan.price) + '원)',
+      '· 이용 인원: ' + state.people,
+      '· 희망일: ' + state.date,
+      '· 추가 옵션: ' + (optNames.length ? optNames.join(', ') : '없음'),
+      '· 예상 금액: ' + won(c.total) + '원',
+      '· 구성 내역: ' + details.join(' / '),
+      '※ 데모용 예상 견적입니다. 실제 금액과 예약 가능 여부는 상담 후 확정됩니다.'
+    ];
+    return lines.join('\n');
+  }
+
+  /* events */
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-opt'), function (b) {
+    b.addEventListener('click', function () { state.plan = b.dataset.plan; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.opt input[type=checkbox]'), function (input) {
+    input.addEventListener('change', function () { state.opts[input.dataset.opt] = input.checked; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-people]'), function (b) {
+    b.addEventListener('click', function () { state.people = b.dataset.people; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-date]'), function (b) {
+    b.addEventListener('click', function () { state.date = b.dataset.date; render(); });
+  });
+
+  wireSheet(function () { return buildSummary(); }, '오프인 이용 예약서');
+
+  render();
+})();
+</script>
+
+</body>
+</html>
