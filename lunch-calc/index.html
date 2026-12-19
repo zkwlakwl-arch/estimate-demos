@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점심 추가 운영비 회수 계산기</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;color:#1d1d1f}
+  main{max-width:480px;margin:0 auto;padding:32px 20px 48px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em}
+  .sub{color:#515154;line-height:1.55;margin:0 0 28px}
+  .card{background:#fff;border-radius:20px;padding:22px;margin-bottom:16px}
+  label{display:block;font-size:14px;font-weight:600;margin:18px 0 8px}
+  label:first-child{margin-top:0}
+  .field{display:flex;align-items:center;gap:8px;border:1px solid #d2d2d7;border-radius:12px;padding:0 14px}
+  input{width:100%;border:0;outline:0;font-size:20px;padding:14px 0;text-align:right;font-variant-numeric:tabular-nums}
+  .unit{color:#6e6e73;white-space:nowrap}
+  .result{text-align:center;padding:28px 22px}
+  .result .label{font-size:14px;color:#515154;margin-bottom:8px}
+  .teams{font-size:52px;font-weight:700;letter-spacing:-.03em;color:#0066cc;line-height:1.1}
+  .detail{margin-top:14px;line-height:1.6;color:#333336}
+  .note{font-size:13px;color:#6e6e73;line-height:1.55;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>점심, 하루 몇 팀 받아야<br>추가 운영비를 회수할까요?</h1>
+  <p class="sub">매장 전체 손익분기가 아니라, 점심 영업을 더 여는 데 드는 추가 운영비만 기준으로 계산합니다. 아래 숫자는 예시이며 바꿔 넣으면 바로 다시 계산됩니다.</p>
+
+  <section class="card" aria-label="입력">
+    <label for="revenue">팀당 매출</label>
+    <div class="field"><input id="revenue" type="number" inputmode="numeric" min="0" step="1" value="30000"><span class="unit">원</span></div>
+
+    <label for="variable">팀당 변동비</label>
+    <div class="field"><input id="variable" type="number" inputmode="numeric" min="0" step="1" value="12000"><span class="unit">원</span></div>
+
+    <label for="fixed">하루 점심 추가 운영비</label>
+    <div class="field"><input id="fixed" type="number" inputmode="numeric" min="0" step="1" value="91000"><span class="unit">원</span></div>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <div class="label">추가 운영비를 회수하려면</div>
+    <div class="teams" id="teams">6팀</div>
+    <div class="detail" id="detail"></div>
+    <div class="note">팀당 남는 금액 = 팀당 매출 − 팀당 변동비. 필요한 팀 수는 하루 추가 운영비를 팀당 남는 금액으로 나눈 뒤 올림한 값입니다.</div>
+  </section>
+</main>
+<script>
+  const fmt = n => Math.abs(n).toLocaleString('ko-KR') + '원';
+  const els = ['revenue','variable','fixed'].map(id => document.getElementById(id));
+  function calc(){
+    const teamsEl = document.getElementById('teams');
+    const detailEl = document.getElementById('detail');
+    const raw = els.map(el => el.value.trim());
+    if (raw.some(v => v === '')) {
+      teamsEl.style.display = 'none';
+      detailEl.textContent = '세 값을 모두 입력해주세요';
+      return;
+    }
+    const values = raw.map(Number);
+    if (values.some(v => !Number.isInteger(v) || v < 0)) {
+      teamsEl.style.display = 'none';
+      detailEl.textContent = '0 이상의 정수로 입력해주세요';
+      return;
+    }
+    teamsEl.style.display = '';
+    const [revenue, variable, fixed] = values;
+    const margin = revenue - variable;
+    if (fixed === 0) {
+      teamsEl.textContent = '0팀';
+      detailEl.textContent = margin < 0
+        ? `회수할 추가 운영비는 없지만, 팀당 ${fmt(-margin)}씩 손해예요`
+        : '회수할 금액이 없습니다';
+      return;
+    }
+    if (margin <= 0) {
+      teamsEl.textContent = '회수 불가';
+      detailEl.textContent = '이 조건에선 운영비를 회수할 수 없어요';
+      return;
+    }
+    const teams = Math.ceil(fixed / margin);
+    const prevGap = fixed - margin * (teams - 1);
+    const surplus = margin * teams - fixed;
+    teamsEl.textContent = teams + '팀';
+    detailEl.textContent = teams > 0
+      ? (surplus === 0
+          ? `${teams - 1}팀이면 ${fmt(prevGap)} 부족하고, ${teams}팀이면 추가 운영비와 딱 맞습니다.`
+          : `${teams - 1}팀이면 ${fmt(prevGap)} 부족하고, ${teams}팀이면 ${fmt(surplus)}이 남습니다.`)
+      : '회수할 금액이 없습니다';
+  }
+  els.forEach(el => el.addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
